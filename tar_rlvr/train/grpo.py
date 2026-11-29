@@ -94,6 +94,14 @@ def build_dataset(cfg, batch_size: int, tok, max_steps: int | None = None, retur
         eval_rows, held = order[:n_eval], {id(r) for r in order[:n_eval]}
         rows = [r for r in rows if id(r) not in held]
         print(f"[data] held-out eval: {len(eval_rows)} rows (학습에서 제외) → train {len(rows)} rows")
+    if d.get("exclude_mc"):
+        # held-out 분할 뒤에 거른다 → validation 은 r06/r07 held-out 100 의 비객관식 부분집합 (비교 가능)
+        import json as _json
+        is_mc = lambda r: "options" in _json.loads(str(r["ref"]))
+        nt, ne = len(rows), len(eval_rows)
+        rows = [r for r in rows if not is_mc(r)]
+        eval_rows = [r for r in eval_rows if not is_mc(r)]
+        print(f"[data] exclude_mc: train {nt} → {len(rows)}, validation {ne} → {len(eval_rows)}")
     # 값은 np.array 여야 한다: Tunix 가 jax.tree.map(np.repeat) 로 G 배 복제하는데 list[str] 이면 구조가 깨진다.
     # Tunix 는 train_ds 를 한 번만 순회하고 멈춘다 → max_steps 만큼 되도록 에폭 반복 (에폭마다 재셔플)
     import math, random, numpy as np
@@ -188,6 +196,14 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
         install_continuation(cluster, tok, max_completion=g["max_completion_length"],
                              min_cont=cont.get("min_tokens", 96),
                              bridge=cont.get("bridge", "\nBased on the sketch, "), debug=debug)
+    fi = g.get("forced_image") or {}
+    if g.get("forbid_tokens"):
+        # text-only: 샘플러 logits mask (oracle_eval.py --forbid 와 같은 Sampler.forbidden_tokens). 학습·eval 롤아웃 모두.
+        if cont.get("enabled", True) or fi.get("enabled"):
+            raise ValueError("forbid_tokens (text-only) 는 continuation / forced_image 를 끈 상태에서만 쓴다")
+        ids = install_forbidden_tokens(cluster, tok, g["forbid_tokens"])
+        metric_fns.append(make_text_only_check(g["forbid_tokens"], step_fn=lambda: int(cluster.global_steps)))
+        print(f"[text-only] 샘플러 logits mask: {dict(zip(g['forbid_tokens'], ids))}")
     learner = grpo_lib.GRPOLearner(
         rl_cluster=cluster,
         # beta=0 이면 KL 은 기록만 한다 → 음수가 안 나오는 k3 추정치(low_var_kl). beta>0 이면 기존 기본값 유지.
@@ -201,7 +217,6 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
         install_bridge_mask(learner)
     elif cont.get("mask_bridge", False):
         raise ValueError("continuation.mask_bridge 는 continuation.enabled 와 같이 쓴다")
-    fi = g.get("forced_image") or {}
     if fi.get("enabled"):
         if cont.get("enabled", True):
             raise ValueError("forced_image 는 continuation 과 같이 쓰지 않는다 (그림 뒤 EOS 에 텍스트를 붙이지 않는 실험)")
@@ -228,3 +243,38 @@ def _ckpt_options(every_secs: int):
 
 def _lora_snapshot(model):
     return [x.astype(jnp.float32) for x in jax.tree.leaves(nnx.state(model, nnx.LoRAParam))]
+
+
+def install_forbidden_tokens(cluster, tok, names):
+    """롤아웃 샘플러가 names 토큰을 절대 내지 않게 한다 (logits = -inf, 모든 decode step, greedy 포함).
+    Tunix vanilla rollout 은 forbidden_tokens 를 넘기지 않으므로 샘플러 인스턴스의 클래스를 바꿔 주입한다."""
+    ids = [tok.convert_tokens_to_ids(n) for n in names]
+    unk = getattr(tok, "unk_token_id", None)
+    if any(i is None or (unk is not None and i == unk) for i in ids):
+        raise ValueError(f"forbid_tokens 중 토크나이저에 없는 토큰: {dict(zip(names, ids))}")
+    sampler = cluster.rollout._sampler
+    base = type(sampler)
+    forbid = tuple(int(i) for i in ids)
+
+    class _Forbid(base):
+        def __call__(self, *a, forbidden_tokens=None, **kw):
+            merged = tuple(dict.fromkeys(tuple(forbidden_tokens or ()) + forbid))
+            return base.__call__(self, *a, forbidden_tokens=merged, **kw)
+
+    _Forbid.__name__ = f"Forbid{base.__name__}"
+    sampler.__class__ = _Forbid
+    return list(forbid)
+
+
+def make_text_only_check(names, step_fn):
+    """step 0 에서 금지 토큰이 하나라도 나오면 멈춘다. 이후엔 개수만 기록 (visual/forbidden_token_completions)."""
+    import numpy as np
+
+    def text_only_check(prompts, completions, rewards, advantages=None, **cols):
+        comps = [c.decode("utf-8", "replace") if isinstance(c, (bytes, bytearray)) else str(c) for c in completions]
+        bad = sum(any(n in c for n in names) for c in comps)
+        if step_fn() == 0 and bad:
+            raise RuntimeError(f"text-only assert 실패 (step 0): 금지 토큰 {names} 를 포함한 completion {bad}/{len(comps)}")
+        return {"visual/forbidden_token_completions": (float(bad), np.sum)}
+
+    return text_only_check
