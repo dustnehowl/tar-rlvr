@@ -1,5 +1,33 @@
 # Status log (newest first)
 
+## 2026-11-29 15:30 UTC — r08 update-50 report
+
+**Training, updates 0–49** (window means, first 20 vs last 20):
+
+| metric | updates 0–19 | updates 30–49 |
+|---|---|---|
+| reward_mean | 0.632 | 0.668 |
+| learnable_frac | 0.881 | 0.831 |
+| all_zero_frac | 0.037 | 0.025 |
+| tokens_median | 159.2 | 193.7 |
+| forbidden-token completions | 0 | 0 |
+
+- Training reward is all free-form; MC is not in the training set, so there is no MC split.
+- s/update, excluding eval: 210.6 (mean over updates 1–49).
+
+**Eval (step 0 → step 50)**
+
+| set | greedy | pass@1 | pass@16 | greedy tokens med | greedy trunc |
+|---|---|---|---|---|---|
+| GSM8K test-500 | 0.586 → **0.682** | 0.478 → **0.586** | 0.914 → 0.928 | 180 → 218 | 0.010 → 0.000 |
+| CoVA free-form 48 | 0.312 → 0.292 | 0.224 → 0.268 | 0.708 → 0.812 | 245.5 → 343.5 | 0.062 → 0.083 |
+
+Eval took 9,189 s for GSM8K and 1,358 s for CoVA.
+
+**Prompts seen**: 400 distinct — every prompt seen once, none twice or three times. This holds by construction: one shuffled epoch of 7,473 unique questions, and 50 updates × 8 prompts = 400.
+
+**W&B**: training metrics up to update 48 are uploaded. The step-50 eval uploads once update 52 is logged, because the sidecar holds each step back by 2 updates.
+
 ## 2026-11-29 10:50 UTC — pipeline profile written (`reports/analysis/pipeline_profile.md`)
 
 r08 timers, updates 1–11: **194.5 s/update**. Breakdown:
