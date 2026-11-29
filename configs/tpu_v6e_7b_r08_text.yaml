@@ -55,7 +55,7 @@ telemetry:              # logs/runs/<run>/ 에 기록 → scripts/wandb_sync.py 
   n_samples: 10
 eval:                   # held-out: 아래 개수만큼 학습 데이터에서 고정 시드로 빼서 eval 전용으로 쓴다
   n_prompts: 100
-  every: 25
+  every: 50   # r08: 25 → 50 (0, 50, …, 300)
   at_start: true        # step 0 (학습 전) 기준선
   pass_k: 16             # r08: 8 → 16. validation 전체 × 16 샘플 (pass@1, pass@16) + greedy
   k_prompts: null   # r08: validation 전체 (비객관식)

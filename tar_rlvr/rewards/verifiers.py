@@ -322,8 +322,13 @@ def _picked_letter(pred: str) -> str | None:
     return None
 
 
+_THOUSANDS = re.compile(r"(?<![\d.])(\d{1,3}(?:,\d{3})+)(?![\d,])")
+
+
 def math_match(pred: str, ref: dict) -> float:
     pred = pred.strip()
+    if ref.get("numeric"):   # GSM8K: 골드가 정수/소수 하나 → "1,000" 같은 천 단위 쉼표를 지운다 (CoVA 는 안 건드림: 구간·목록 쉼표)
+        pred = _THOUSANDS.sub(lambda m: m.group(1).replace(",", ""), pred)
     if ref.get("options") and ref.get("choice"):
         letter = _picked_letter(pred)
         if letter:

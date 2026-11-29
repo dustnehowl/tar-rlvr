@@ -1,5 +1,8 @@
 # r07-tokenmean-bridgemask — r06 최소 차이 대조군 (300 step 완료)
 
+> **핵심: r07 의 학습 reward 상승은 객관식에서만 나왔다.** 객관식 0.265 → 0.371 (step 0–49 → 250–299),
+> 비객관식 0.235 → 0.199. 학습 데이터의 56% 가 4지선다 (찍기 0.25) 다. → r08 은 객관식을 빼고 text-only 로 돈다.
+
 시작 2026-11-26 18:45 UTC, 종료 2026-11-27 10:09 UTC (exit 0, 300/300 step, 재시작 없음). `scripts/run_queue.sh`, W&B 태그 token-mean / bridge-masked / control-r06.
 체크포인트 `/mnt/work/ckpt/r07-tokenmean-bridgemask/actor/{293,300}`. eval 은 step 0–275 (25 간격; step 300 eval 없음).
 r06 은 step 175 에서 멈춤 (SIGTERM) → r06 비교는 step 0–175 까지만.

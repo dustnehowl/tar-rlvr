@@ -6,6 +6,7 @@ Tunix 데이터 규약: train_ds 는 *배치* dict 의 iterable. 각 배치 = {"
 """
 from __future__ import annotations
 import jax, optax
+import numpy as np
 import jax.numpy as jnp
 from flax import nnx
 
@@ -75,33 +76,77 @@ def format_prompt(tok, text: str) -> str:
     return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
 
 
+def _heldout_split(rows, n, seed):
+    """qid 정렬 후 고정 시드 셔플, 앞 n 개 = held-out. (r06/r07 과 같은 규칙 → 같은 held-out 100)"""
+    import random as _random
+    order = sorted(rows, key=lambda r: str(r.get("qid", r["prompts"])))
+    _random.Random(seed).shuffle(order)
+    held = {id(r) for r in order[:n]}
+    return order[:n], [r for r in rows if id(r) not in held]
+
+
+def _drop_mc(rows):
+    import json as _json
+    return [r for r in rows if "options" not in _json.loads(str(r["ref"]))]
+
+
+def _eval_set(spec: dict, tok) -> list[dict]:
+    """eval.sets 의 한 항목 → 프롬프트 행.
+      {source: gsm8k, split: test, n: 500, seed: 0}
+      {source: cova_heldout, data: {...cova data 설정...}, n_prompts: 100, seed: 4242, exclude_mc: true}"""
+    if spec["source"] == "gsm8k":
+        from tar_rlvr.data.gsm8k import load_gsm8k
+        rows = load_gsm8k(spec, split=spec.get("split", "test"), n=spec.get("n"), seed=spec.get("seed", 0))
+    elif spec["source"] == "cova_heldout":
+        from tar_rlvr.data.cova import load_cova
+        rows, _ = _heldout_split(load_cova(spec["data"]), spec.get("n_prompts", 100), spec.get("seed", 4242))
+        if spec.get("exclude_mc"):
+            rows = _drop_mc(rows)
+    else:
+        raise ValueError(f"eval set source 모름: {spec['source']}")
+    for r in rows:
+        r["prompts"] = format_prompt(tok, r["prompts"])
+    return rows
+
+
 def build_dataset(cfg, batch_size: int, tok, max_steps: int | None = None, return_eval: bool = False):
-    """return_eval=True 면 (batches, eval_rows). eval.n_prompts 개를 고정 시드로 떼어 학습에서 뺀다 (held-out)."""
+    """return_eval=True 면 (batches, eval_sets: {이름: 행 목록}).
+    eval.sets 가 없으면 예전 방식: 학습 풀에서 eval.n_prompts 개를 고정 시드로 떼어 held-out ("main" 하나)."""
     d = cfg["data"]
-    rows = make_synthetic(d["n_samples"], instruction_kind=d.get("instruction", "sketch")) if d["source"] == "synthetic" else None
-    if rows is None:
+    if d["source"] == "synthetic":
+        rows = make_synthetic(d["n_samples"], instruction_kind=d.get("instruction", "sketch"))
+    elif d["source"] == "gsm8k":
+        from tar_rlvr.data.gsm8k import load_gsm8k
+        rows = load_gsm8k(d, split=d.get("split", "train"))
+    else:
         from tar_rlvr.data.cova import load_cova
         rows = load_cova(d)
     for r in rows:
         r["prompts"] = format_prompt(tok, r["prompts"])
     ev = cfg.get("eval") or {}
-    n_eval = min(int(ev.get("n_prompts") or 0), max(0, len(rows) - batch_size))
-    eval_rows = []
-    if n_eval:
-        import random as _random
-        order = sorted(rows, key=lambda r: str(r.get("qid", r["prompts"])))
-        _random.Random(ev.get("seed", 4242)).shuffle(order)
-        eval_rows, held = order[:n_eval], {id(r) for r in order[:n_eval]}
-        rows = [r for r in rows if id(r) not in held]
-        print(f"[data] held-out eval: {len(eval_rows)} rows (학습에서 제외) → train {len(rows)} rows")
-    if d.get("exclude_mc"):
-        # held-out 분할 뒤에 거른다 → validation 은 r06/r07 held-out 100 의 비객관식 부분집합 (비교 가능)
-        import json as _json
-        is_mc = lambda r: "options" in _json.loads(str(r["ref"]))
-        nt, ne = len(rows), len(eval_rows)
-        rows = [r for r in rows if not is_mc(r)]
-        eval_rows = [r for r in eval_rows if not is_mc(r)]
-        print(f"[data] exclude_mc: train {nt} → {len(rows)}, validation {ne} → {len(eval_rows)}")
+    eval_sets = {}
+    if ev.get("sets"):
+        for name, spec in ev["sets"].items():
+            eval_sets[name] = _eval_set(spec, tok)
+            print(f"[data] eval set {name}: {len(eval_sets[name])} rows")
+        train_q = {r["qid"] for r in rows}
+        for name, er in eval_sets.items():
+            overlap = sum(r["qid"] in train_q for r in er)
+            if overlap:
+                raise ValueError(f"eval set {name} 의 {overlap} 행이 학습 데이터와 겹침")
+    else:
+        n_eval = min(int(ev.get("n_prompts") or 0), max(0, len(rows) - batch_size))
+        eval_rows = []
+        if n_eval:
+            eval_rows, rows = _heldout_split(rows, n_eval, ev.get("seed", 4242))
+            print(f"[data] held-out eval: {len(eval_rows)} rows (학습에서 제외) → train {len(rows)} rows")
+        if d.get("exclude_mc"):
+            # held-out 분할 뒤에 거른다 → validation 은 r06/r07 held-out 100 의 비객관식 부분집합 (비교 가능)
+            nt, ne = len(rows), len(eval_rows)
+            rows, eval_rows = _drop_mc(rows), _drop_mc(eval_rows)
+            print(f"[data] exclude_mc: train {nt} → {len(rows)}, validation {ne} → {len(eval_rows)}")
+        if eval_rows:
+            eval_sets["main"] = eval_rows
     # 값은 np.array 여야 한다: Tunix 가 jax.tree.map(np.repeat) 로 G 배 복제하는데 list[str] 이면 구조가 깨진다.
     # Tunix 는 train_ds 를 한 번만 순회하고 멈춘다 → max_steps 만큼 되도록 에폭 반복 (에폭마다 재셔플)
     import math, random, numpy as np
@@ -114,8 +159,10 @@ def build_dataset(cfg, batch_size: int, tok, max_steps: int | None = None, retur
         for i in range(0, len(order) - batch_size + 1, batch_size):
             chunk = order[i:i + batch_size]
             batches.append({k: np.array([r[k] for r in chunk]) for k in chunk[0]})
+    if max_steps:
+        batches = batches[:max_steps]   # 7,473 행이면 1 epoch 만으로도 max_steps 보다 많다
     print(f"[data] {len(rows)} rows × {epochs} epochs = {len(batches)} batches of {batch_size} (max_steps={max_steps})")
-    return (batches, eval_rows) if return_eval else batches
+    return (batches, eval_sets) if return_eval else batches
 
 
 def train(cfg: dict, max_steps: int | None = None, debug: bool = False, run_name: str | None = None):
@@ -143,7 +190,7 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
     else:
         policy, tok = build_model_and_tokenizer(cfg, mesh)
         reference = build_model_and_tokenizer(cfg, mesh, with_lora=False)[0] if want_ref else None
-    dataset, eval_rows = build_dataset(cfg, g["batch_size"], tok, max_steps=steps, return_eval=True)
+    dataset, eval_sets = build_dataset(cfg, g["batch_size"], tok, max_steps=steps, return_eval=True)
     reward_fns = build_reward_fns(cfg["rewards"])
     metric_fns = [visual_metrics]          # 시각 사용률 등 핵심 지표는 항상 기록
     import time as _time
@@ -190,7 +237,14 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
             temperature=g.get("temperature", 1.0),
         ),
     )
-    cluster = rl_cluster_lib.RLCluster(actor=policy, reference=reference, tokenizer=tok, cluster_config=cluster_cfg)
+    split = int(g.get("train_rows_per_step") or 0)   # 학습 step 하나에 넣을 completion 행 수 (G 보다 작게 → 그룹을 쪼갬)
+    if split and g["num_generations"] % split:
+        raise ValueError(f"train_rows_per_step={split} 는 num_generations={g['num_generations']} 의 약수여야 한다")
+    k_split = g["num_generations"] // split if split else 1
+    with _actor_grad_acc_multiplier(k_split):
+        cluster = rl_cluster_lib.RLCluster(actor=policy, reference=reference, tokenizer=tok, cluster_config=cluster_cfg)
+    if k_split > 1:
+        install_train_split(cluster, k_split)
     cont = g.get("continuation", {})
     if cont.get("enabled", True):
         install_continuation(cluster, tok, max_completion=g["max_completion_length"],
@@ -223,10 +277,12 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
         from tar_rlvr.train import forced_image
         forced_image.install(learner, g["num_generations"], fi.get("per_group", 2), fi.get("prefix", forced_image.DEFAULT_PREFIX))
     if tel:
-        tel.attach(cluster, learner, eval_rows)
+        tel.attach(cluster, learner, eval_sets)
     # Tunix 는 actor 를 내부 복사본으로 학습하므로 반드시 actor_trainer.model 을 봐야 한다
     before = _lora_snapshot(cluster.actor_trainer.model) if debug else None
     learner.train(dataset)
+    if tel:
+        tel.finish()   # 마지막 update 의 time/* 기록 + 마지막 step eval
     if debug:
         after = _lora_snapshot(cluster.actor_trainer.model)
         delta = float(jnp.sqrt(sum(jnp.sum(jnp.square(a - b)) for a, b in zip(after, before))))
@@ -278,3 +334,60 @@ def make_text_only_check(names, step_fn):
         return {"visual/forbidden_token_completions": (float(bad), np.sum)}
 
     return text_only_check
+
+
+import contextlib
+
+
+@contextlib.contextmanager
+def _actor_grad_acc_multiplier(k: int):
+    """RLCluster 가 actor Trainer 를 만들 때만 gradient_accumulation_steps 를 k 배로 (데이터 준비 쪽은 그대로).
+    actor_config 는 RLCluster 안에서 deepcopy 되므로 cluster_config 는 안 바뀐다.
+    Trainer 는 이 값으로 optax.MultiSteps(k 배) 와 train_steps (= optimizer update 수) 를 센다."""
+    if k <= 1:
+        yield
+        return
+    from tunix.rl import rl_cluster as rl_cluster_lib
+    Orig = rl_cluster_lib.rl_trainer.Trainer
+
+    def make(*a, training_config=None, **kw):
+        if training_config is not None and getattr(training_config, "metrics_prefix", None) == "actor":
+            gas = training_config.gradient_accumulation_steps or 1
+            training_config.gradient_accumulation_steps = gas * k
+            print(f"[train_split] actor gradient_accumulation_steps {gas} → {gas * k}")
+        return Orig(*a, training_config=training_config, **kw)
+
+    rl_cluster_lib.rl_trainer.Trainer = make
+    try:
+        yield
+    finally:
+        rl_cluster_lib.rl_trainer.Trainer = Orig
+
+
+def install_train_split(cluster, k: int):
+    """update_actor 에 들어오는 TrainExample (프롬프트 1개 × G 행) 을 행 방향으로 k 조각으로 나눠 학습 step k 번.
+    advantage 는 이미 그룹 단위로 계산돼 있다. token-mean 의 분모는 조각별 토큰 수가 된다 (그룹 전체가 아니라)."""
+    import dataclasses as _dc
+    orig = cluster.update_actor
+
+    def split_one(ex):
+        B = int(np.asarray(ex.completion_ids).shape[0])
+        if B % k:
+            raise RuntimeError(f"train_split: 행 {B} 가 {k} 로 안 나뉨")
+        n = B // k
+        out = []
+        for j in range(k):
+            upd = {}
+            for f in _dc.fields(ex):
+                v = getattr(ex, f.name)
+                if v is not None and hasattr(v, "shape") and len(v.shape) >= 1 and v.shape[0] == B:
+                    upd[f.name] = v[j * n:(j + 1) * n]
+            out.append(ex.replace(**upd))
+        return out
+
+    def update_actor(train_ds, eval_ds, skip_jit=False):
+        parts = [p for ex in train_ds for p in split_one(ex)]
+        return orig(parts, eval_ds, skip_jit)
+
+    cluster.update_actor = update_actor
+    print(f"[train_split] 학습 micro-batch 를 {k} 조각으로 나눔")

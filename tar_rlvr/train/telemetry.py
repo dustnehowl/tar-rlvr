@@ -177,10 +177,13 @@ class Telemetry:
         self.sink = Sink(run_dir)
         self.backend = TunixBackend(self.sink)
         self.cluster = self.ti = None
-        self.eval_rows: list[dict] = []
+        self.eval_sets: dict[str, list[dict]] = {}
         self._last_gen: list[dict] | None = None
         self._eval_done: set[int] = set()
         self._rng = random.Random(0)
+        self._phases, self._phase_n, self._phase_lock = {}, {}, threading.Lock()
+        self._t_step = self._t_start = None
+        self._t_eval = 0.0
         with open(os.path.join(run_dir, "config.json"), "w") as f:
             json.dump(cfg, f, ensure_ascii=False, indent=1, default=str)
 
@@ -194,12 +197,18 @@ class Telemetry:
         return int(self.cluster.global_steps) if self.cluster is not None else 0
 
     # ------------------------------------------------------------------ 설치
-    def attach(self, cluster, learner, eval_rows: list[dict] | None = None):
+    def attach(self, cluster, learner, eval_sets: dict | list | None = None):
+        """eval_sets: {이름: 행 목록}. 이름이 "main" 하나면 지표 키는 예전처럼 eval/<지표>, 아니면 eval/<이름>/<지표>."""
         self.cluster = cluster
-        self.eval_rows = eval_rows or []
+        if isinstance(eval_sets, list):
+            eval_sets = {"main": eval_sets}
+        self.eval_sets = {k: v for k, v in (eval_sets or {}).items() if v}
         self.ti = token_info(self.tok, cluster.rollout.pad_id(), cluster.rollout.eos_id(),
                              self.cfg["model"]["num_visual_tokens"])
         self._wrap_generate(cluster)
+        self._timed(cluster, "update_actor", "update_actor")           # 학습 step (grad accumulation 포함)
+        self._timed(cluster, "get_old_per_token_logps", "old_logps")  # num_iterations=1 이면 안 불림
+        self._timed(learner, "_compute_rewards", "reward")            # verifier 채점 (CPU)
         if self.token_metrics:
             self._wrap_loss(cluster)
         self._wrap_advantage(cluster, learner)
@@ -209,12 +218,47 @@ class Telemetry:
         inner = cluster.generate
 
         def generate(prompts, *a, mode=rl_cluster_lib.Mode.TRAIN, **kw):
+            t0 = time.time()
             out = inner(prompts, *a, mode=mode, **kw)
             if mode == rl_cluster_lib.Mode.TRAIN:
+                self._phase("rollout", time.time() - t0)
                 self._last_gen = token_stats(out.tokens, self.ti, self.budget)
             return out
 
         cluster.generate = generate
+
+    # ------------------------------------------------------------------ 구간 시간 (time/*)
+    def _phase(self, name: str, dt: float):
+        """update 안의 구간별 시간 합. 구간끼리 / wall 과 겹칠 수 있다 (Tunix 는 롤아웃을 별도 스레드에서 미리 돌린다)."""
+        with self._phase_lock:
+            self._phases[name] = self._phases.get(name, 0.0) + dt
+            self._phase_n[name] = self._phase_n.get(name, 0) + 1
+
+    def _timed(self, obj, attr: str, name: str):
+        inner = getattr(obj, attr)
+
+        def wrapped(*a, **kw):
+            t0 = time.time()
+            try:
+                return inner(*a, **kw)
+            finally:
+                self._phase(name, time.time() - t0)
+
+        setattr(obj, attr, wrapped)
+
+    def _flush_timing(self, step: int, wall: float):
+        with self._phase_lock:
+            ph, pn = dict(self._phases), dict(self._phase_n)
+            self._phases.clear(); self._phase_n.clear()
+        rec = {"time/update_wall_s": wall, "time/eval_s": self._t_eval}
+        for k in ("rollout", "old_logps", "reward", "prepare", "update_actor"):
+            rec[f"time/{k}_s"] = ph.get(k, 0.0)
+            rec[f"time/{k}_calls"] = float(pn.get(k, 0))
+        if pn.get("rollout"):
+            rec["time/rollout_per_microbatch_s"] = ph["rollout"] / pn["rollout"]
+        self.sink.write(step, rec)
+        print(f"[timing] update {step}: wall {wall:.1f} s (eval 제외), eval {self._t_eval:.1f} s; "
+              + ", ".join(f"{k} {ph[k]:.1f} s / {pn[k]}" for k in ph), flush=True)
 
     def _wrap_loss(self, cluster):
         """GRPO loss 가 이미 만드는 logits 를 가로채 entropy(텍스트/시각)·P(<im_start>) 를 aux 에 추가.
@@ -266,11 +310,8 @@ class Telemetry:
     def _wrap_advantage(self, cluster, learner):
         orig = learner._generate_and_compute_advantage
         from tunix.rl import rl_cluster as rl_cluster_lib
-        G = self.G
 
-        def gen_adv(training_input, mode=rl_cluster_lib.Mode.TRAIN):
-            if mode == rl_cluster_lib.Mode.TRAIN:
-                self._maybe_eval()
+        def body(training_input, mode):
             ex = orig(training_input, mode)
             if self.log_kl and ex.ref_per_token_logps is None and self._has_reference():
                 # beta=0 이면 Tunix 는 ref logps 를 안 구한다 → 기록용으로만 계산 (loss 에는 beta*kl = 0)
@@ -280,6 +321,24 @@ class Telemetry:
                     micro_batch_size=int(self.cfg.get("telemetry", {}).get("kl_micro_batch_size", 1)))   # 기록용이라 작게: G 개 한 번에 하면 학습 step 이 OOM
                 ex = ex.replace(ref_per_token_logps=ref)
             return ex
+
+        def gen_adv(training_input, mode=rl_cluster_lib.Mode.TRAIN):
+            if mode != rl_cluster_lib.Mode.TRAIN:
+                return body(training_input, mode)
+            step = self.step
+            if step != self._t_step:                 # update 경계: 직전 update 의 구간 시간 기록
+                now = time.time()
+                if self._t_start is not None:
+                    self._flush_timing(self._t_step, now - self._t_start - self._t_eval)
+                self._t_step, self._t_start, self._t_eval = step, now, 0.0
+            t0 = time.time()
+            self._maybe_eval()
+            self._t_eval += time.time() - t0
+            t1 = time.time()
+            try:
+                return body(training_input, mode)
+            finally:
+                self._phase("prepare", time.time() - t1)   # 롤아웃 + 채점 + advantage (+ KL 기록), micro-batch 마다
 
         learner._generate_and_compute_advantage = gen_adv
 
@@ -406,23 +465,41 @@ class Telemetry:
                 ref=refs[i]) for i in idx])
         return m
 
+    def finish(self):
+        """학습이 끝난 뒤: 마지막 update 의 구간 시간을 기록하고, 마지막 step (예: 300) 의 eval 을 돈다
+        (eval 은 롤아웃 시작 때 걸리므로 학습 루프 안에서는 마지막 step eval 이 안 돈다)."""
+        if self._t_start is not None:
+            self._flush_timing(self._t_step, time.time() - self._t_start - self._t_eval)
+            self._t_start = None
+        t0 = time.time()
+        self._maybe_eval()
+        if self._eval_done and max(self._eval_done) == self.step:
+            self.sink.write(self.step, {"time/eval_s": time.time() - t0})
+
     # ------------------------------------------------------------------ held-out eval
     def _maybe_eval(self):
         step = self.step
-        if not self.eval_rows or not self.eval_every or step in self._eval_done:
+        if not self.eval_sets or not self.eval_every or step in self._eval_done:
             return
         if not ((step == 0 and self.eval_at_start) or (step > 0 and step % self.eval_every == 0)):
             return
         self._eval_done.add(step)
-        t0 = time.time()
-        try:
-            res = self.run_eval(step)
-        except Exception as e:                       # eval 실패로 학습을 죽이지 않는다
-            print(f"[telemetry] eval step {step} 실패: {type(e).__name__}: {e}", flush=True)
-            return
-        res["eval/seconds"] = time.time() - t0
-        self.sink.write(step, res)
-        print(f"[telemetry] eval step {step}: " + ", ".join(f"{k.split('/')[1]}={v:.3f}" for k, v in res.items()), flush=True)
+        recs_all = []
+        for name, rows in self.eval_sets.items():
+            pre = "eval/" if list(self.eval_sets) == ["main"] else f"eval/{name}/"
+            t0 = time.time()
+            try:
+                res, recs = self.run_eval(step, rows)
+            except Exception as e:                       # eval 실패로 학습을 죽이지 않는다
+                print(f"[telemetry] eval {name} step {step} 실패: {type(e).__name__}: {e}", flush=True)
+                continue
+            res["seconds"] = time.time() - t0
+            res = {pre + k: v for k, v in res.items()}
+            self.sink.write(step, res)
+            recs_all += [dict(r, set=name) for r in recs]
+            print(f"[telemetry] eval {name} step {step}: " + ", ".join(f"{k[len(pre):]}={v:.3f}" for k, v in res.items()), flush=True)
+        if recs_all:
+            self.sink.write_rows("eval", step, recs_all)
 
     def _generate(self, prompts: list[str], **cfg_over) -> list[tuple[str, dict]]:
         out = []
@@ -440,8 +517,9 @@ class Telemetry:
         with self.cluster.cluster_config.role_to_mesh[rl_cluster_lib.Role.ROLLOUT]:
             return self.cluster.rollout.generate(list(prompts), cfg)
 
-    def run_eval(self, step: int) -> dict:
-        rows, G = self.eval_rows, self.eval_k
+    def run_eval(self, step: int, rows: list[dict]) -> tuple[dict, list[dict]]:
+        """→ ({지표 이름 (접두어 없음): 값}, completion 기록)."""
+        G = self.eval_k
         prompts = [r["prompts"] for r in rows]
 
         def score(c, row):
@@ -450,10 +528,10 @@ class Telemetry:
         greedy = self._generate(prompts, top_k=1, temperature=1.0)
         g_ok = np.array([score(c, row) >= 1 for (c, _), row in zip(greedy, rows)])
         g_img = np.array([st["n_img"] > 0 for _, st in greedy])
-        res = {"eval/greedy_acc": g_ok.mean(), "eval/greedy_img_frac": g_img.mean(),
-               "eval/greedy_tokens_median": _median([st["n"] for _, st in greedy]),
-               "eval/greedy_truncation_rate": np.mean([st["truncated"] for _, st in greedy]),
-               "eval/n_prompts": len(rows)}
+        res = {"greedy_acc": g_ok.mean(), "greedy_img_frac": g_img.mean(),
+               "greedy_tokens_median": _median([st["n"] for _, st in greedy]),
+               "greedy_truncation_rate": np.mean([st["truncated"] for _, st in greedy]),
+               "n_prompts": len(rows)}
         recs = [dict(kind="greedy", qid=row.get("qid"), completion=c, correct=bool(o), n_tokens=st["n"])
                 for (c, st), row, o in zip(greedy, rows, g_ok)]
         if G and G > 1:
@@ -462,12 +540,12 @@ class Telemetry:
             ok = np.array([score(c, row) >= 1 for (c, _), row in zip(sampled, [r for r in krows for _ in range(G)])])
             ok = ok.reshape(len(krows), G)
             img = np.array([st["n_img"] > 0 for _, st in sampled]).reshape(len(krows), G)
-            res.update({"eval/pass_at_1": ok.mean(), f"eval/pass_at_{G}": ok.any(1).mean(),
-                        "eval/sampled_img_frac": img.mean(), "eval/n_prompts_k": len(krows)})
+            res.update({"pass_at_1": ok.mean(), f"pass_at_{G}": ok.any(1).mean(),
+                        "sampled_img_frac": img.mean(), "n_prompts_k": len(krows),
+                        "sampled_tokens_median": _median([st["n"] for _, st in sampled])})
             recs += [dict(kind="sampled", qid=krows[i // G].get("qid"), completion=c, correct=bool(ok.flat[i]),
                           n_tokens=st["n"]) for i, (c, st) in enumerate(sampled)]
-        self.sink.write_rows("eval", step, recs)
-        return res
+        return res, recs
 
 
 import re as _re
