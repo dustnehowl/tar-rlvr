@@ -1,5 +1,28 @@
 # Status log (newest first)
 
+## 2026-11-29 10:50 UTC — pipeline profile written (`reports/analysis/pipeline_profile.md`)
+
+r08 timers, updates 1–11: **194.5 s/update**. Breakdown:
+- rollout 186.8 s (96%; 8 calls × 23.4 s, 16 seqs each);
+- update_actor 7.5 s (3.9%);
+- old-logps 0 (skipped at num_iterations=1);
+- reward 0.1 s.
+
+Eval: 10,484 s per eval (GSM8K 9,136 / CoVA 1,348). Projected over the whole run (300 updates, 7 evals, ≈36.6 h):
+- **eval 56%**;
+- rollout 42%;
+- train step 2%.
+
+Batch-32 eval calls take 34.3 s per 32 sequences vs 23.4 s per 16, so `rollout_micro_batch_size: 2` should give about −27% rollout time.
+
+Top config-only changes for the next run:
+- pass@16 on 100 GSM8K prompts;
+- eval every 100;
+- 2 prompts per rollout call;
+- `max_prompt_length` 256.
+
+Together these come to ≈14–16 h instead of 36.6 h (estimate). r08 itself is unchanged.
+
 ## 2026-11-29 09:55 UTC — r08 step-0 eval done; W&B step 0 uploaded (after a sidecar fix)
 
 **Step-0 eval** (base model, text-only, neutral prompt; 0 forbidden tokens, img_frac 0):
