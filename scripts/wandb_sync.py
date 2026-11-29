@@ -61,8 +61,12 @@ class Uploader:
 
 # ------------------------------------------------------------------------------------------ 텔레메트리 디렉토리
 class RunDirSource:
-    def __init__(self, path: str, up: Uploader, done_step: int, decode: bool):
+    def __init__(self, path: str, up: Uploader, done_step: int, decode: bool, has_pid: bool = False,
+                 resume_done: int | None = None):
         self.path, self.up, self.done, self.decode = path, up, done_step, decode
+        self.resume_done = done_step if resume_done is None else resume_done   # 이 step 이하는 이전 실행이 이미 올림
+        self.has_pid = has_pid
+        self.tables_done = done_step                                           # 표/그림은 이전 실행이 올린 것 다시 안 올림
         self.offset = 0
         self.buf = collections.defaultdict(dict)
         self.jobs = {}                       # step -> (Popen, out_dir)
@@ -82,19 +86,24 @@ class RunDirSource:
                     if s >= 0:
                         self.buf[s].update(r)
         # 학습 지표(actor)는 다음 step 에 도착하므로 2 step 뒤처져서 확정. 파일이 10분간 안 바뀌면(학습 끝) 전부 확정.
-        idle = os.path.exists(f) and time.time() - os.path.getmtime(f) > 600
+        # --until-pid 가 있으면 idle 판정을 쓰지 않는다: 긴 eval(수 시간) 동안 파일이 멈춰 step 이 일찍 확정되면
+        # 그 뒤 도착한 같은 step 의 키(다른 eval 세트, 학습 지표)가 버려졌다 (r08 step 0).
+        idle = (not self.has_pid) and os.path.exists(f) and time.time() - os.path.getmtime(f) > 600
         ready_until = max(self.buf, default=-1) - (0 if final or idle else 2)
         for s in sorted(k for k in self.buf if k <= ready_until):
             if s > self.done:
                 self.up.emit(s, self.buf[s])
                 self.done = s
+            elif s > self.resume_done:
+                # 이미 확정된 step 에 늦게 온 키: 버리지 않고 같은 train_step 으로 올린다 (x 축이 train_step 이라 제자리에 찍힘)
+                self.up.emit(s, self.buf[s])
             del self.buf[s]
         self._samples(final)
 
     def _samples(self, final: bool):
         for fp in sorted(glob.glob(os.path.join(self.path, "samples", "step_*.jsonl"))):
             s = int(re.search(r"step_(\d+)", fp).group(1))
-            if s in self.tabled or (s > self.done and not final):
+            if s in self.tabled or s <= self.tables_done or (s > self.done and not final):
                 continue
             rows = [json.loads(l) for l in open(fp, encoding="utf-8")]
             t = wandb.Table(columns=["step", "reward", "adv", "has_image", "forced", "length", "extracted", "gold", "completion", "prompt"])
@@ -265,6 +274,8 @@ def main():
     ap.add_argument("--no-decode", action="store_true", help="그림 디코딩 끄기")
     ap.add_argument("--sample-every", type=int, default=50, help="(옛 로그) completion 표 주기")
     ap.add_argument("--until-pid", type=int, default=None, help="--follow 중 이 PID(학습)가 끝나면 마지막까지 올리고 종료")
+    ap.add_argument("--backfill-from", type=int, default=None,
+                    help="이어쓰기 때 이 step 부터는 이미 올린 step 이어도 지표를 다시 올림 (늦게 온 키 복구용; 표는 다시 안 올림)")
     ap.add_argument("--tags", default="", help="쉼표 구분 W&B 태그 (기본: config 에서 자동)")
     a = ap.parse_args()
 
@@ -286,9 +297,10 @@ def main():
         except Exception:
             done = None
     done = -1 if done is None else int(done)
+    resume_done = done if a.backfill_from is None else a.backfill_from - 1
     print(f"[wandb_sync] {run.url}  (이어쓰기: step {done} 까지 업로드됨)", flush=True)
     up = Uploader(run, per_step)
-    src = RunDirSource(a.source, up, done, decode=not a.no_decode) if is_dir else LogSource(a.source, up, done, 2, a.sample_every)
+    src = RunDirSource(a.source, up, done, decode=not a.no_decode, has_pid=a.until_pid is not None, resume_done=resume_done) if is_dir else LogSource(a.source, up, done, 2, a.sample_every)
     while True:
         stop = a.until_pid is not None and not _alive(a.until_pid)
         src.poll(final=not a.follow or stop)

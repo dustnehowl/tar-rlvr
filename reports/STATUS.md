@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## 2026-11-29 09:55 UTC — r08 step-0 eval done; W&B step 0 uploaded (after a sidecar fix)
+
+**Step-0 eval** (base model, text-only, neutral prompt; 0 forbidden tokens, img_frac 0):
+
+| set | greedy | pass@1 | pass@16 | greedy tokens med | trunc | eval time |
+|---|---|---|---|---|---|---|
+| GSM8K test-500 | 0.586 | 0.478 | 0.914 | 180 | 0.010 | 9,136 s (2.5 h) |
+| CoVA free-form 48 | 0.312 | 0.224 | 0.708 | 245.5 | 0.062 | 1,348 s (0.4 h) |
+
+Total eval at step 0: 10,484 s (2.9 h). Updates 0–2: 314 / 217 / 163 s (excl. eval). Update 0 reward_mean 0.648.
+
+**W&B**: the first check found only `eval/gsm8k` at step 0. The CoVA eval and all step-0 training metrics were missing.
+Cause: during a multi-hour eval, `metrics.jsonl` sat idle for more than 10 min, so the sidecar treated it as end-of-run and finalized step 0 early.
+Keys that arrived later for that step were then dropped. This would have recurred at every eval.
+Fix (`scripts/wandb_sync.py`, sidecar only, no training change):
+- no idle-finalize when `--until-pid` is set;
+- late keys for an already-uploaded step are uploaded at that same `train_step` instead of being dropped;
+- new `--backfill-from`.
+Sidecar restarted with `--backfill-from 0`. W&B now has step 0 complete: GSM8K 0.586, CoVA 0.3125, reward_mean 0.648, `time/update_wall_s` 314.
+The GSM8K step-0 point appears twice, both with the same value.
+
 ## 2026-11-29 06:40 UTC — r08-gsm8k-textonly-g16 launched (dry runs done)
 
 **Run**: `r08-gsm8k-textonly-g16`, config `configs/tpu_v6e_7b_r08_gsm8k.yaml`, commit `e2135a1`, started 06:33 UTC via `run_queue.sh`, tags gsm8k / text-only / g16.
