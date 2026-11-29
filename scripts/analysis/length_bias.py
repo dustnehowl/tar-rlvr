@@ -14,6 +14,9 @@ step 대응: 디버그 로그의 롤아웃 호출 2번 (프롬프트 2개 × G=8
 거꾸로 배정한다 (--last-step, 기본: metrics.jsonl 의 마지막 step).
 
 w = |advantage| / length  (sequence-mean-token-mean 에서 한 토큰이 받는 가중치 ∝ |A|/L; 배치 행 수 상수는 생략).
+--agg token-mean (r07~): Tunix token-mean 은 micro-batch (= 프롬프트 1개의 그룹 G 개) 의 loss-mask 토큰 합 S 로 나눈다
+  → w = |A| / S_group. --mask-bridge 면 bridge 토큰은 L 과 S 에서 빠진다 (completion_mask 에서 제외됨).
+  그룹의 샘플이 하나라도 빠지면 (visual_samples 조인 실패) 그 그룹은 S 를 못 구해 제외.
 
 사용: /mnt/work/venv311/bin/python scripts/analysis/length_bias.py --run r06-sketch-bridge [--split 40]
 """
@@ -123,6 +126,9 @@ def main():
     ap.add_argument("--calls-per-step", type=int, default=2)
     ap.add_argument("--split", type=int, default=40, help="Table 3: steps 0..split-1 / split..end")
     ap.add_argument("--dump", default=None, help="샘플 단위 결과 jsonl (선택)")
+    ap.add_argument("--agg", choices=["sequence-mean", "token-mean"], default="sequence-mean",
+                    help="run 의 loss_agg_mode. token-mean 이면 w = |adv| / (그룹 loss 토큰 합)")
+    ap.add_argument("--mask-bridge", action="store_true", help="bridge 토큰이 loss 에서 빠진 run (r07)")
     a = ap.parse_args()
     log = a.log or f"logs/{a.run}.log"
     met = a.metrics or f"logs/runs/{a.run}/metrics.jsonl"
@@ -155,10 +161,11 @@ def main():
 
     rows, miss = [], 0
     for s, smps in steps.items():
-        for smp in smps:
+        per_call = len(smps) // a.calls_per_step
+        for k_smp, smp in enumerate(smps):
             t = smp["text"]
             img = "[IMG" in t or "<im_start>" in t
-            r = dict(step=s, reward=smp["reward"], adv=smp["adv"], image=img, est=False)
+            r = dict(step=s, group=k_smp // per_call, reward=smp["reward"], adv=smp["adv"], image=img, est=False)
             if img:
                 full = vis.get((key_of(t), round(smp["reward"], 3)))
                 if full is None:
@@ -184,8 +191,22 @@ def main():
                     r["length"] = ntok(t)
             r["trunc"] = r["length"] >= a.max_len - 2
             r["w"] = abs(r["adv"]) / max(1, r["length"])
+            r["loss_len"] = r["length"] - (r.get("bridge", 0) if a.mask_bridge else 0)
             rows.append(r)
     print(f"[join] 그림 샘플 중 visual_samples 에서 못 찾음: {miss} (제외)", file=sys.stderr)
+    if a.agg == "token-mean":
+        from collections import defaultdict
+        grp = defaultdict(list)
+        for r in rows:
+            grp[(r["step"], r["group"])].append(r)
+        full = {k: v for k, v in grp.items() if len(v) == len(steps[k[0]]) // a.calls_per_step}
+        print(f"[token-mean] 그룹 {len(grp)} 중 샘플이 다 있는 그룹 {len(full)} 만 사용", file=sys.stderr)
+        rows = [r for v in full.values() for r in v]
+        for v in full.values():
+            S = sum(max(1, r["loss_len"]) for r in v)
+            for r in v:
+                r["w_seq"] = r["w"]
+                r["w"] = abs(r["adv"]) / S
     if a.dump:
         with open(a.dump, "w") as f:
             for r in rows:
@@ -214,7 +235,8 @@ def main():
             f = lambda k: f"{np.mean([r[k] for r in c]):.1f} ({statistics.median([r[k] for r in c]):.0f})"
             print(f"| {nm} | {len(c)} | {f('pre')} | {f('visual')} | {f('bridge')} | {f('post')} | "
                   f"{np.mean([r['n_images'] for r in c]):.2f} | {np.mean([r['bridge'] > 0 for r in c]):.2f} |")
-        print("\nTable 2 — mean w = |adv| / length  (×1e-3), n; and mean |adv|\n")
+        wdesc = "|adv| / (group loss-token sum)" if a.agg == "token-mean" else "|adv| / length"
+        print(f"\nTable 2 — mean w = {wdesc}  (×1e-3), n; and mean |adv|  [agg={a.agg}, mask_bridge={a.mask_bridge}]\n")
         print("| | correct | incorrect |\n|---|---|---|")
         W = {}
         for img, nm in ((True, "image"), (False, "text")):
@@ -229,6 +251,11 @@ def main():
         wt, wi = np.mean([r["w"] for r in cnz(False)] or [np.nan]), np.mean([r["w"] for r in cnz(True)] or [np.nan])
         print(f"\nw_text_incorrect / w_image_incorrect = {W[(False, False)] / W[(True, False)]:.2f} (all incorrect); "
               f"{wt / wi:.2f} (incorrect with adv≠0: text n={len(cnz(False))}, image n={len(cnz(True))})")
+        print(f"w_text_correct / w_image_correct = {W[(False, True)] / W[(True, True)]:.2f}")
+        if a.agg == "token-mean":
+            sq = lambda c: np.mean([r["w_seq"] for r in c] or [np.nan])
+            print(f"(참고: 같은 샘플에 sequence-mean 이었다면 w_text_incorrect / w_image_incorrect = "
+                  f"{sq(cell(False, False)) / sq(cell(True, False)):.2f}, adv≠0 {sq(cnz(False)) / sq(cnz(True)):.2f})")
         print("\ntruncated at max length (len >= {}):\n".format(a.max_len - 2))
         print("| | n truncated | of | rate |\n|---|---|---|---|")
         for img, nm in ((True, "image"), (False, "text")):
