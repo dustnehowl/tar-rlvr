@@ -7,7 +7,7 @@ r08 의 update 한 번은 88.3 s 이고 그중 rollout 이 약 82 s 다. rollout
 
 - Tunix main 의 `vanilla_v2` (continuous batching + paged KV cache) 로 **rollout 이 update 당 약 82 s → 약 10 s** 가 된다 (컴파일이 끝난 뒤).
 - 그대로는 못 쓴다. Tunix 는 이 엔진을 Qwen3·Gemma4 에만 구현해 두었고, Tar-7B 는 Qwen2 구조다. Qwen3 구현을 Qwen2 로 옮긴 어댑터 (`scripts/sgl/qwen2_paged.py`) 를 작성해 돌렸다.
-- 측정은 **생성 전용**이다. 학습 루프에 붙였을 때의 값은 아직 없다 (아래 "남은 것").
+- 실제 학습 루프에서는 update 한 번이 **88.3 s → 약 21 s** (아래 "학습 루프 측정"). 칩마다 가중치 한 벌을 두는 구성은 학습과 같이 못 올라가서 tp=4 로 돌린다.
 - sglang-jax 는 다섯 번 시도했으나 측정값을 얻지 못했고, Tunix main 에서 지원이 삭제되어 중단했다.
 
 ## 측정
@@ -58,13 +58,56 @@ W&B (그룹 `rollout-bench`): run `bench-v2-dp4-nomask`, `bench-v2-dp4-mask`. �
 - `vanilla_v2` 의 TPU 커널 (`tokamax.ops.ragged_paged_attention`) 은 tokamax 0.0.17 부터 있고, 0.0.17 은 jax ≥ 0.11.1 을 요구한다. r08 학습 환경은 jax 0.10.2 다.
 - Tunix main 은 C++ 확장을 빌드하므로 g++ 가 필요하다 (VM 에 설치함).
 
-## 남은 것 (학습에 쓰기 전)
+## 남은 것 (생성 전용 벤치마크 시점의 목록 — 1·2 는 아래 "학습 루프 측정" 에서 확인됨)
 
 1. **가중치 이동 비용**: 학습용 배치 (fsdp) 와 rollout 용 배치 (dp) 사이를 옮기는 데 한 번에 11.8 s 걸렸다. 매 update 왕복하면 이득이 크게 줄어든다. Tunix `RLCluster` 의 실제 경로 (맞바꾸기) 로 재야 한다.
 2. **메모리 공존**: 칩마다 가중치 한 벌을 두는 구성이 학습 step 과 함께 들어가는지 미확인. tp=4 구성은 돌려보지 않았다.
 3. **환경 이전**: 학습 전체를 jax 0.11.2 + Tunix main 으로 옮겨야 한다. `tar_rlvr.train.grpo` 는 import 까지만 확인했고, 체크포인트 194 를 새 환경에서 이어받는지는 미확인.
 4. **금지 토큰 마스크의 위치**: 지금은 어댑터 안의 전역 값이다. 학습 코드에 넣을 때는 `install_forbidden_tokens` 가 이 경로를 쓰도록 바꿔야 한다.
 5. 어댑터 검증에서 갈라진 1 건의 logits 비교.
+
+## 학습 루프 측정 (RLCluster, 2026-12-15 추가)
+
+위 벤치마크는 생성 전용이었다. 같은 날 실제 학습 루프 (`scripts/train.py`, Tunix main 의 `RLCluster`, `rollout_engine: vanilla_v2`) 로 8 update 를 돌렸다. eval·체크포인트는 끔.
+
+LoRA 를 쓰면 Tunix 는 가중치를 맞바꾸지 않는다 (`WeightPlacement.SEPARATE`): rollout 엔진이 base 가중치를 따로 한 벌 계속 들고 있고 update 마다 LoRA 파라미터만 넘긴다. 그래서 문제는 동기화 시간이 아니라 메모리였다.
+
+| 구성 | 결과 |
+|---|---|
+| dp=4, tp=1 (칩마다 한 벌), 학습 8 행/step | rollout 통과, 학습 step OOM: 18.90 GiB 필요, 7.71 GiB 여유 |
+| dp=1, tp=4 (4 칩에 분산), 학습 8 행/step | rollout 통과, 학습 step OOM: 18.90 GiB 필요, 16.82 GiB 여유 |
+| dp=1, tp=4, 학습 4 행/step | **통과** |
+
+통과한 구성의 update 별 시간 (run `v2-test-3`):
+
+| update | 전체 | rollout | 학습 | 나머지 |
+|---|---|---|---|---|
+| 0 (컴파일) | 408.2 s | 321.7 | 78.5 | 8.0 |
+| 1 | 19.6 | 4.1 | 8.4 | 7.1 |
+| 2 | 20.8 | 5.3 | 8.4 | 7.1 |
+| 3 | 20.5 | 4.8 | 8.4 | 7.3 |
+| 4 | 19.7 | 4.2 | 8.4 | 7.1 |
+| 5 | 22.5 | 7.1 | 8.4 | 7.0 |
+| 6 | 20.6 | 5.2 | 8.4 | 7.0 |
+| 7 | 24.3 | 5.4 | 8.4 | 10.5 |
+
+- update 1–7 평균 **21.1 s** (r08 은 88.3 s). peak HBM 칩당 25.47 GiB / 31.24 GiB.
+- 이 8 update 에는 768 토큰 한도까지 간 생성이 거의 없었다 (truncation 은 update 5 에서만 1.6%). 긴 생성이 섞이면 rollout 이 더 걸린다.
+- 학습 8.4 s 는 기존 약 6 s 의 1.4 배. 4 행 분할과 jax 0.11.2 의 영향이 섞여 있고 가르지 않았다.
+- "나머지" 약 7 s 의 내역 (LoRA 동기화, 엔진 해제·복구 등) 은 재지 않았다.
+- LoRA L2 변화량 0.229, 보상 평균 0.48–0.65, step 0 금지 토큰 검사 통과. 학습 품질 (곡선) 은 8 update 로는 판단할 수 없다.
+
+이를 위해 바꾼 것:
+
+- `tar_rlvr/train/grpo.py`: `grpo.rollout_engine` (기본 `vanilla`), `grpo.rollout_v2: {dp, tp, hbm_utilization}`. vanilla_v2 면 모델 생성 전에 `tar_rlvr/model/qwen2_paged.py` 를 설치하고 금지 토큰은 그 어댑터에 건다.
+- `tar_rlvr/model/tar.py`: vanilla_v2 일 때 embedding 을 vocab 축으로 나누지 않는다 (Tunix 기본값은 `tp` 로 나누는데 217,207 은 4 로 나누어떨어지지 않아 `IndivisibleError`). 학습 mesh 는 tp=1 이라 학습 쪽 배치는 같다.
+- `tar_rlvr/train/telemetry.py`: eval 생성이 rollout 역할의 실제 mesh (`cluster.r2m`) 를 쓰게 함.
+- `scripts/run_queue.sh`: `VENV=/mnt/work/venv312-v2` 로 환경 선택.
+- `train_rows_per_step` 8 → 4 (메모리). update 한 번의 gradient 는 수식상 같고 grad accumulation 만 늘어난다.
+
+### r09
+
+`configs/tpu_v6e_7b_r09_gsm8k_v2.yaml`, run `r09-gsm8k-textonly-g16-v2`: r08 과 같은 학습 설정을 위 구성으로 0 step 부터 300 update. 2026-12-15 15:36 UTC 시작. r08 의 체크포인트는 이어받지 않는다. 이 커밋 시점에는 결과가 없다 (eval 이 vanilla_v2 에서 도는지도 이 run 의 step 0 eval 에서 처음 확인된다).
 
 ## sglang-jax 시도 기록
 

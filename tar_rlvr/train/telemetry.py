@@ -514,7 +514,9 @@ class Telemetry:
         """continuation 이 꺼진 경우의 eval 생성."""
         from tunix.rl import rl_cluster as rl_cluster_lib
         cfg = dataclasses.replace(self.cluster.cluster_config.rollout_config, **overrides)
-        with self.cluster.cluster_config.role_to_mesh[rl_cluster_lib.Role.ROLLOUT]:
+        # vanilla_v2 는 RLCluster 가 만든 ('dp','tp') mesh 에서 돈다 (r2m). 예전 Tunix 는 r2m 이 role_to_mesh 와 같다.
+        meshes = getattr(self.cluster, "r2m", None) or self.cluster.cluster_config.role_to_mesh
+        with meshes[rl_cluster_lib.Role.ROLLOUT]:
             return self.cluster.rollout.generate(list(prompts), cfg)
 
     def run_eval(self, step: int, rows: list[dict]) -> tuple[dict, list[dict]]:

@@ -62,6 +62,12 @@ def load_tar7b(model_path: str, mesh, dtype=jnp.bfloat16, remat: bool = True, al
         # BLOCK: attention 블록 활성화를 backward 때 재계산 → 메모리 ↓, 시간 ~+30%
         remat_config=qwen2_lib.RematConfig.BLOCK if remat else qwen2_lib.RematConfig.NONE,
     )
+    if getattr(qwen2_lib.Qwen2, "_paged_installed", False):
+        # vanilla_v2 는 가중치를 ('dp','tp') mesh 로 다시 나눈다. Tunix 기본값은 embedding 을 vocab 축으로 'tp' 에 나누는데
+        # Tar 의 vocab (217,207) 은 4 로 나누어떨어지지 않는다 → vocab 축은 나누지 않는다.
+        # 학습 mesh 는 tp=1 이라 학습 쪽 배치는 그대로다.
+        cfg = dataclasses.replace(cfg, shd_config=dataclasses.replace(
+            cfg.shd_config, emb_vd=(None, "fsdp"), emb_dv=("fsdp", None)))
     with mesh:
         model = params_lib.create_model_from_safe_tensors(llm_path, cfg, mesh, dtype=dtype)
     return model, cfg

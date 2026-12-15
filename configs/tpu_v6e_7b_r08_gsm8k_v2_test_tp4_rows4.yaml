@@ -1,0 +1,83 @@
+# r08-gsm8k: text-only GRPO 파이프라인 점검을 GSM8K 로. tpu_v6e_7b_r08_text.yaml (CoVA) 와 data/eval 만 다름
+model:
+  kind: tar7b
+  hf_id: csuhan/Tar-7B-v0.1   # ByteDance-Seed/Tar-7B 와 파일 해시 전부 동일 (2026-11-25 확인)
+  local_path: /mnt/work/tar7b_lm
+  tokenizer_path: /mnt/work/tar7b_lm
+  num_visual_tokens: 65536
+  remat: false          # qwix LoRA 와 nnx.remat 충돌 → 끔
+  lora:
+    enabled: true
+    rank: 32
+    alpha: 64
+    seed: 0
+data:
+  source: gsm8k          # r08-gsm8k: openai/gsm8k main train 7,473 (답 = "####" 뒤 수, math_match). passrate 필터 없음
+  hf_id: openai/gsm8k
+  split: train
+  instruction: neutral   # "Please reason step by step, and put your final answer within \\boxed{}." 만
+mesh: [[4, 1], [fsdp, tp]]
+grpo:
+  num_generations: 16   # r08: 8 → 16
+  temperature: 0.8
+  max_prompt_length: 256   # 2026-12-15 재개: 384 → 256 (kv_cache 2048 → 1024). 최대 프롬프트 247 (train) / 192 (test-500) / 162 (CoVA-48) 토큰
+  max_completion_length: 768
+  continuation: {enabled: false}   # r08: 이어쓰기 없음
+  forced_image: {enabled: false}
+  forbid_tokens: ["<im_start>", "<S0>", "<S1>", "<S2>"]   # r08: 샘플러 logits mask (학습·eval). step 0 에 0 개인지 assert
+  beta: 0.0
+  epsilon: 0.2
+  loss_agg_mode: token-mean   # r06: Tunix 기본 sequence-mean-token-mean
+  learning_rate: 1.0e-5
+  batch_size: 8   # r08: 2 → 8 프롬프트/update (× G16 = 128 샘플). micro 1 → gradient accumulation 8
+  train_micro_batch_size: 1
+  logps_micro_batch_size: 1
+  rollout_micro_batch_size: 8   # vanilla_v2: update 전체 (128) 를 엔진에 한 번에
+  rollout_engine: vanilla_v2
+  rollout_v2: {dp: 1, tp: 4, hbm_utilization: 0.8}
+  max_steps: 8
+  train_rows_per_step: 4   # G=16 그룹을 학습 step 에서 8 행 × 2 로 쪼갬 (16 행 한 번에 OOM: 49.3G > 31.25G). actor grad acc 8 → 16
+  eval_every: 999
+rewards:
+  correctness: 1.0
+  format: 0.0
+  visual_budget: 0.0   # 시각 사용에 직접 보상 없음 — 정답률을 올릴 때만 살아남는지 본다
+  max_visual_tokens_per_image: 128
+telemetry:              # logs/runs/<run>/ 에 기록 → scripts/wandb_sync.py 로 업로드
+  enabled: true
+  log_kl: false        # true 면 7B 학습 step 이 OOM (reference 가 HBM 을 더 씀). beta=0 이라 loss 엔 영향 없음
+  token_metrics: false   # 학습 forward 의 logits 로 entropy(텍스트/시각)·P(<im_start>)
+  sample_every: 50
+  n_samples: 10
+eval:                   # 50 update 마다 (0, 50, …, 300). greedy + 16 샘플 (pass@1, pass@16)
+  every: 50
+  at_start: false
+  pass_k: 16
+  k_prompts: 100   # 2026-12-15 재개: 샘플 eval (pass@1/16) 은 앞 100 프롬프트만 (GSM8K test-500 shuffle seed 0 의 앞 100). greedy 는 500 전부. CoVA 는 48 < 100 이라 그대로
+  batch: 32              # 16 → 32 (64 는 prefill OOM: 13.5G > 9.15G free)
+  sets:
+    gsm8k:               # GSM8K test 1,319 → HF .shuffle(seed=0) 앞 500 (10월 reasoning test 재구성 — 원본 선택 방식 미확인)
+      source: gsm8k
+      hf_id: openai/gsm8k
+      split: test
+      n: 500
+      seed: 0
+      instruction: neutral
+    cova:                # CoVA held-out 100 (r06/r07 과 같은 분할) 중 비객관식 48 — transfer 확인용
+      source: cova_heldout
+      n_prompts: 100
+      seed: 4242
+      exclude_mc: true
+      data:
+        instruction: neutral
+        source: cova
+        hf_id: tsunghanwu/cova
+        split: train
+        tasks: [math_vr, mathnet]
+        max_answer_chars: 60
+        n_samples: null
+        passrate_file: data/passrate_1200.json
+        solution_len_file: data/solution_len.json
+        max_solution_tokens: 768
+checkpoint_dir: /mnt/work/ckpt   # <dir>/<run 이름>. 같은 이름으로 재실행하면 이어서 학습
+checkpoint_every_secs: 99999

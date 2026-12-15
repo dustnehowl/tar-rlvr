@@ -4,7 +4,8 @@
 # 같은 run 이름으로 다시 돌리면 checkpoint_dir/<이름> 에서 이어서 학습한다 (VM 재부팅 후 재개용).
 set -u
 cd "$(dirname "$0")/.."
-source /mnt/work/venv311/bin/activate
+source ${VENV:-/mnt/work/venv311}/bin/activate   # VENV=/mnt/work/venv312-v2 : Tunix main (vanilla_v2 rollout)
+export PYTHONPATH=$PWD${PYTHONPATH:+:$PYTHONPATH}
 export HF_HOME=${HF_HOME:-/mnt/work/hf}
 [ -f .env ] && { set -a; . ./.env; set +a; }   # WANDB_API_KEY (git 에 안 올라감)
 ENTITY=${WANDB_ENTITY:-dustnehowl}

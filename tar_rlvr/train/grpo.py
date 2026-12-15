@@ -169,6 +169,11 @@ def train(cfg: dict, max_steps: int | None = None, debug: bool = False, run_name
     """flax eager-sharding 은 변수 생성 시 mesh 컨텍스트를 요구 → 전체를 set_mesh 안에서."""
     from tunix.utils import compat
     mesh = build_mesh(cfg["mesh"])
+    if cfg["grpo"].get("rollout_engine", "vanilla") == "vanilla_v2":
+        # vanilla_v2 (Tunix main) 는 모델에 paged attention 경로가 필요하다. Tunix 는 Qwen3/Gemma4 만 구현 → Qwen2 포트.
+        # qwix LoRA 가 모델 생성 시점의 __call__ 을 감싸므로 모델을 만들기 전에 설치해야 한다.
+        from tar_rlvr.model import qwen2_paged
+        qwen2_paged.install()
     with compat.set_mesh(mesh):
         return _train(cfg, mesh, max_steps, debug, run_name)
 
@@ -212,9 +217,20 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
         reward_fns[0] = debug_log.make_logging_reward(reward_fns[0])
         metric_fns.append(debug_log.make_logging_metric([f.__name__ for f in reward_fns], g["num_generations"]))
 
+    engine = g.get("rollout_engine", "vanilla")
+    v2 = g.get("rollout_v2") or {}
+    v2_kwargs = {}
+    if engine == "vanilla_v2":
+        dp, tp = int(v2.get("dp", 4)), int(v2.get("tp", 1))
+        v2_kwargs = dict(
+            data_parallel_size=dp, tensor_parallel_size=tp, top_p=None,
+            rollout_vanilla_v2_hbm_utilization=float(v2.get("hbm_utilization", 0.8)),
+            # rank 당 동시 시퀀스 수: 한 update 의 completion 전부를 한 번에 돌린다
+            rollout_vanilla_v2_max_num_seqs=int(v2.get("max_num_seqs", g["batch_size"] * g["num_generations"] // dp)),
+        )
     cluster_cfg = rl_cluster_lib.ClusterConfig(
         role_to_mesh={r: mesh for r in rl_cluster_lib.Role},
-        rollout_engine="vanilla",
+        rollout_engine=engine,
         offload_to_cpu=False,
         training_config=rl_cluster_lib.RLTrainingConfig(
             actor_optimizer=optax.adamw(g["learning_rate"]),
@@ -235,6 +251,7 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
             max_prompt_length=g["max_prompt_length"],
             kv_cache_size=_pow2(g["max_prompt_length"] + g["max_completion_length"]),
             temperature=g.get("temperature", 1.0),
+            **v2_kwargs,
         ),
     )
     split = int(g.get("train_rows_per_step") or 0)   # 학습 step 하나에 넣을 completion 행 수 (G 보다 작게 → 그룹을 쪼갬)
@@ -317,9 +334,14 @@ def install_forbidden_tokens(cluster, tok, names):
     unk = getattr(tok, "unk_token_id", None)
     if any(i is None or (unk is not None and i == unk) for i in ids):
         raise ValueError(f"forbid_tokens 중 토크나이저에 없는 토큰: {dict(zip(names, ids))}")
+    forbid = tuple(int(i) for i in ids)
+    if cluster.cluster_config.rollout_engine == "vanilla_v2":
+        # vanilla_v2 엔진에는 forbidden_tokens 가 없다 → Qwen2 paged 경로가 logits 를 돌려주기 직전에 마스크 (첫 생성 전에 설정)
+        from tar_rlvr.model import qwen2_paged
+        qwen2_paged.FORBIDDEN_IDS = forbid
+        return list(forbid)
     sampler = cluster.rollout._sampler
     base = type(sampler)
-    forbid = tuple(int(i) for i in ids)
 
     class _Forbid(base):
         def __call__(self, *a, forbidden_tokens=None, **kw):
