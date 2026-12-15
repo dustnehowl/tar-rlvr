@@ -128,6 +128,8 @@ r09 를 처음 띄웠을 때 step 0 eval 에서 드러났다 (같은 base 모델
 
 `configs/tpu_v6e_7b_r09_gsm8k_v2.yaml`, run `r09-gsm8k-textonly-g16-v2b`: r08 과 같은 학습 설정을 위 구성으로 0 step 부터 300 update. 2026-12-15 15:56 UTC 시작 (15:36 의 첫 시도는 위 EOS 문제로 중단). r08 의 체크포인트는 이어받지 않는다. step 0 eval 은 r08 과 맞는다 (위 표). 그 뒤 결과는 이 문서에 없다.
 
+결과: `reports/r09_gsm8k_v2.md` (300 update 완료, 2026-12-15 19:18 UTC).
+
 ## sglang-jax 시도 기록
 
 Tunix 0.1.7 의 `rollout_engine="sglang_jax"` + sglang-jax `v0.1.0rc0` (`/mnt/work/venv312-sgl`). 차례로 막힌 곳:
