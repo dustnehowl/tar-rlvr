@@ -105,9 +105,28 @@ LoRA 를 쓰면 Tunix 는 가중치를 맞바꾸지 않는다 (`WeightPlacement.
 - `scripts/run_queue.sh`: `VENV=/mnt/work/venv312-v2` 로 환경 선택.
 - `train_rows_per_step` 8 → 4 (메모리). update 한 번의 gradient 는 수식상 같고 grad accumulation 만 늘어난다.
 
+### 종료 토큰 (2026-12-15 추가, 위 8 update 테스트 이후에 발견)
+
+`vanilla_v2` 는 completion 의 토큰과 텍스트 끝에 EOS (`<|im_end|>`) 를 남긴다. 기존 `vanilla` 샘플러는 첫 EOS 앞에서 자른다 (r08 의 eval 기록 12,232 개 중 `<|im_end|>` 포함 0 개). 그대로 두면 텍스트 끝에서 답을 뽑는 채점이 일부 정답을 오답으로 처리하고, 학습 토큰에도 EOS 가 하나 더 붙는다.
+
+r09 를 처음 띄웠을 때 step 0 eval 에서 드러났다 (같은 base 모델, 같은 eval 세트):
+
+| step 0 | r08 (vanilla) | r09 첫 시도 (EOS 남음) | r09 v2b (EOS 제거) |
+|---|---|---|---|
+| GSM8K greedy | 0.586 | 0.508 | 0.582 |
+| GSM8K pass@1 | 0.478 | 0.406 | 0.473 |
+| GSM8K pass@16 | – | 0.910 | 0.910 |
+| CoVA greedy | 0.312 | – | 0.312 |
+
+- 조치: `grpo.py` 의 `install_strip_eos` 가 vanilla_v2 의 생성 결과에서 끝의 EOS 하나를 토큰·텍스트 모두에서 떼어낸다 (학습·eval). 수정 후 eval 기록 2,916 개 중 `<|im_end|>` 포함 0 개.
+- **위 8 update 테스트 (`v2-test-3`) 의 보상 평균 0.48–0.65 는 이 문제의 영향을 받은 값이다.** 시간 측정에는 영향이 없다.
+- 첫 시도 run `r09-gsm8k-textonly-g16-v2` 는 step 0 eval 만 하고 멈췄다. 그 숫자는 쓰지 않는다. 실제 run 은 `r09-gsm8k-textonly-g16-v2b` (15:56 UTC 시작).
+- step 0 eval 소요: GSM8K 959 s + CoVA 180 s = 약 19 분 (r08 은 약 66 분).
+- 어댑터 검증에서 "6 개는 paged 쪽 끝에 토큰 하나가 더 있음" 이라고 적은 것이 이 EOS 다.
+
 ### r09
 
-`configs/tpu_v6e_7b_r09_gsm8k_v2.yaml`, run `r09-gsm8k-textonly-g16-v2`: r08 과 같은 학습 설정을 위 구성으로 0 step 부터 300 update. 2026-12-15 15:36 UTC 시작. r08 의 체크포인트는 이어받지 않는다. 이 커밋 시점에는 결과가 없다 (eval 이 vanilla_v2 에서 도는지도 이 run 의 step 0 eval 에서 처음 확인된다).
+`configs/tpu_v6e_7b_r09_gsm8k_v2.yaml`, run `r09-gsm8k-textonly-g16-v2b`: r08 과 같은 학습 설정을 위 구성으로 0 step 부터 300 update. 2026-12-15 15:56 UTC 시작 (15:36 의 첫 시도는 위 EOS 문제로 중단). r08 의 체크포인트는 이어받지 않는다. step 0 eval 은 r08 과 맞는다 (위 표). 그 뒤 결과는 이 문서에 없다.
 
 ## sglang-jax 시도 기록
 

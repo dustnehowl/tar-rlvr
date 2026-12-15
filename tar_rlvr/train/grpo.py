@@ -260,6 +260,8 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
     k_split = g["num_generations"] // split if split else 1
     with _actor_grad_acc_multiplier(k_split):
         cluster = rl_cluster_lib.RLCluster(actor=policy, reference=reference, tokenizer=tok, cluster_config=cluster_cfg)
+    if engine == "vanilla_v2":
+        install_strip_eos(cluster, tok)
     if k_split > 1:
         install_train_split(cluster, k_split)
     cont = g.get("continuation", {})
@@ -325,6 +327,27 @@ def _ckpt_options(every_secs: int):
 
 def _lora_snapshot(model):
     return [x.astype(jnp.float32) for x in jax.tree.leaves(nnx.state(model, nnx.LoRAParam))]
+
+
+def install_strip_eos(cluster, tok):
+    """vanilla_v2 는 completion 의 토큰·텍스트 끝에 EOS 를 남긴다. 기존 vanilla 샘플러는 첫 EOS 앞에서 자른다.
+    채점 (텍스트 끝의 답 추출) 과 학습 토큰이 기존과 같도록 끝의 EOS 하나를 떼어낸다 (학습·eval 롤아웃 모두)."""
+    import dataclasses
+    ro = cluster.rollout
+    gen = ro.generate
+    eos = int(ro.eos_id())
+    eos_text = tok.decode([eos])
+
+    def generate(*a, **kw):
+        out = gen(*a, **kw)
+        if getattr(out, "logprobs", None) is not None or getattr(out, "logits", None) is not None:
+            raise NotImplementedError("install_strip_eos: logprobs/logits 를 같이 자르는 경로는 없다")
+        toks = [np.asarray(t)[:-1] if len(t) and int(t[-1]) == eos else np.asarray(t) for t in out.tokens]
+        text = [x[:-len(eos_text)] if eos_text and x.endswith(eos_text) else x for x in out.text]
+        return dataclasses.replace(out, tokens=toks, text=text)
+
+    ro.generate = generate
+    print(f"[vanilla_v2] completion 끝의 EOS ({eos_text!r}, id {eos}) 를 떼어낸다")
 
 
 def install_forbidden_tokens(cluster, tok, names):
