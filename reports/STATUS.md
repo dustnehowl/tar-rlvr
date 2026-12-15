@@ -1,5 +1,34 @@
 # Status log (newest first)
 
+## 2026-12-15 01:10 UTC — r08 shutdown (11-29) and resume attempt: blocked, VM is now v6e-1
+
+**Shutdown, 2026-11-29 17:08 UTC**:
+- r08 received SIGTERM from PID 1 (VM shutdown, not a training error).
+- Last logged update: 78 (189 s/update).
+- Checkpoints `/mnt/work/ckpt/r08-gsm8k-textonly-g16/actor/{71,76}`, both committed; metadata `global_step: 76`.
+- W&B reached about update 75. Step-50 eval is unchanged from the 11-29 report (GSM8K pass@1 0.5859).
+
+**Resume prep (committed, not yet run)**:
+- Config `configs/tpu_v6e_7b_r08_gsm8k.yaml`:
+  - `max_steps` 300 → 150 (no LR schedule, so the first 150 updates see the same data in the same order);
+  - `eval.k_prompts: 100`: sampled GSM8K eval on the first 100 of test-500; greedy stays on all 500; CoVA-48 is unchanged (48 < 100);
+  - `rollout_micro_batch_size` 1 → 2;
+  - `max_prompt_length` 384 → 256.
+- **Resume data-skip bug fixed** (`grpo.py`):
+  - Tunix fast-forwards the data iterator by `train_steps × actor grad-acc`.
+  - `train_rows_per_step` doubles actor grad-acc to 16, so a resume at 76 would have skipped 1,216 prompts instead of 608.
+  - With `max_steps: 150` (1,200 prompts) that would have run 0 updates.
+  - Now set to `train_steps × (batch_size / train_micro_batch_size)`.
+
+**Resume attempt, 00:57 UTC: failed at mesh build**.
+- `jax.devices()` returns 1 TPU. Instance metadata: `accelerator-type v6e-1`, `ct6e-standard-1t`.
+- r08 was configured and memory-checked on v6e-4: mesh `[[4,1]]`, TPU_0 peak 20.45 GiB with fsdp over 4.
+- Nothing was trained. No checkpoint or metrics changed.
+- Side note: `run_queue.sh` printed "exit 0" for the crash because `$(date)` resets `$?` before it is echoed.
+
+**Blocked on**: a v6e-4 VM, or a decision to run on 1 chip. 7B in f32 compute on one 31 GiB chip is unlikely to fit, and would change the mesh/numerics.
+
+
 ## 2026-11-29 15:30 UTC — r08 update-50 report
 
 **Training, updates 0–49** (window means, first 20 vs last 20):
