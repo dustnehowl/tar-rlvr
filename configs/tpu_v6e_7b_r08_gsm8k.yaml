@@ -20,7 +20,7 @@ mesh: [[4, 1], [fsdp, tp]]
 grpo:
   num_generations: 16   # r08: 8 → 16
   temperature: 0.8
-  max_prompt_length: 384
+  max_prompt_length: 256   # 2026-12-15 재개: 384 → 256 (kv_cache 2048 → 1024). 최대 프롬프트 247 (train) / 192 (test-500) / 162 (CoVA-48) 토큰
   max_completion_length: 768
   continuation: {enabled: false}   # r08: 이어쓰기 없음
   forced_image: {enabled: false}
@@ -32,8 +32,8 @@ grpo:
   batch_size: 8   # r08: 2 → 8 프롬프트/update (× G16 = 128 샘플). micro 1 → gradient accumulation 8
   train_micro_batch_size: 1
   logps_micro_batch_size: 1
-  rollout_micro_batch_size: 1
-  max_steps: 300   # optimizer update 수
+  rollout_micro_batch_size: 2   # 2026-12-15 재개: 1 → 2 (샘플러 호출당 2 프롬프트 × 16). 결과는 프롬프트별 16 행 예제로 다시 나뉨 → 학습 step 동일
+  max_steps: 150   # 2026-12-15 재개: 300 → 150 에서 멈춤 (lr 스케줄 없음 → 학습 수식 불변, 데이터 순서도 같은 앞부분)
   train_rows_per_step: 8   # G=16 그룹을 학습 step 에서 8 행 × 2 로 쪼갬 (16 행 한 번에 OOM: 49.3G > 31.25G). actor grad acc 8 → 16
   eval_every: 10
 rewards:
@@ -51,7 +51,7 @@ eval:                   # 50 update 마다 (0, 50, …, 300). greedy + 16 샘플
   every: 50
   at_start: true
   pass_k: 16
-  k_prompts: null
+  k_prompts: 100   # 2026-12-15 재개: 샘플 eval (pass@1/16) 은 앞 100 프롬프트만 (GSM8K test-500 shuffle seed 0 의 앞 100). greedy 는 500 전부. CoVA 는 48 < 100 이라 그대로
   batch: 32              # 16 → 32 (64 는 prefill OOM: 13.5G > 9.15G free)
   sets:
     gsm8k:               # GSM8K test 1,319 → HF .shuffle(seed=0) 앞 500 (10월 reasoning test 재구성 — 원본 선택 방식 미확인)

@@ -267,6 +267,15 @@ def _train(cfg, mesh, max_steps, debug, run_name=None):
         reward_fns=reward_fns,
         metric_fns=metric_fns,
     )
+    if k_split > 1:
+        # 재개 시 데이터 건너뛰기 보정: Tunix 는 actor_trainer.iter_steps (= train_steps × actor grad-acc) 만큼
+        # 데이터 iterator 를 건너뛴다. train_split 이 actor grad-acc 를 k 배로 올려 두었으므로 그대로면 k 배 많이 건너뛴다
+        # (update 76 재개 시 608 대신 1,216 프롬프트). iterator 한 칸 = train_micro_batch_size 프롬프트, update 당 batch/micro 칸.
+        per_update = g["batch_size"] // (g.get("train_micro_batch_size") or g["batch_size"])
+        done = int(cluster.actor_trainer.train_steps)
+        if learner._last_iter_step != done * per_update:
+            print(f"[train_split] 재개 data skip 보정: {learner._last_iter_step} → {done * per_update} (update {done} × {per_update})")
+        learner._last_iter_step = done * per_update
     if cont.get("enabled", True) and cont.get("mask_bridge", False):
         install_bridge_mask(learner)
     elif cont.get("mask_bridge", False):
