@@ -45,7 +45,7 @@ if "solve" in a.do:
         out = f"{a.run}/gen_{cond}_greedy.jsonl{part}"
         if os.path.exists(out) and sum(1 for _ in open(out)) == len(rows):
             continue
-        bs = a.bs if base == "qwen3vl_text" else 4
+        bs = a.bs if base == "qwen3vl_text" else max(4, a.bs // 2)
         with open(out, "w") as f:
             for s in range(0, len(rows), bs):
                 ch = rows[s:s + bs]
