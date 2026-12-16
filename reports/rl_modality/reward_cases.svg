@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 548" width="1010" height="548" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="완성된 답의 형태별 보상">
+<rect width="1010" height="548" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" font-weight="600" fill="#191919">완성된 답의 형태별 보상:  R = R_과제 + λ · R_모달리티</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">R_모달리티는 마지막에 나온 것만 본다. 풀이 중간에 그림을 그렸는지는 어느 항에도 들어가지 않는다.</text>
+<text x="16" y="86" font-size="13.5" font-weight="600" fill="#191919">문제 풀이 과제 (GSM8K)</text>
+<text x="560" y="86" font-size="12" font-weight="600" fill="#666666" text-anchor="middle">R_과제</text>
+<text x="650" y="86" font-size="12" font-weight="600" fill="#666666" text-anchor="middle">R_모달리티</text>
+<text x="730" y="86" font-size="12" font-weight="600" fill="#666666" text-anchor="start">설명</text>
+<line x1="16" y1="94" x2="994" y2="94" stroke="#e6e6e6"/>
+<rect x="28" y="104" width="138.60000000000002" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="97.30000000000001" y="120.5" font-size="12" text-anchor="middle" fill="#191919">풀이 … \boxed{18}</text>
+<rect x="171.60000000000002" y="104" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="190.60000000000002" y="120.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="104" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="560" y="121" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="633" y="104" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="121" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="120.5" font-size="12" fill="#666666">글로 끝남, 정답</text>
+<rect x="28" y="138" width="59.400000000000006" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="57.7" y="154.5" font-size="12" text-anchor="middle" fill="#191919">풀이 …</text>
+<rect x="92.4" y="138" width="45.0" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="114.9" y="154.5" font-size="12" text-anchor="middle" fill="#ffffff">그림</text>
+<rect x="142.4" y="138" width="106.40000000000002" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="195.60000000000002" y="154.5" font-size="12" text-anchor="middle" fill="#191919">… \boxed{18}</text>
+<rect x="253.8" y="138" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="272.8" y="154.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="138" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="560" y="155" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="633" y="138" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="155" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="154.5" font-size="12" fill="#666666">중간 그림은 보지 않음</text>
+<rect x="28" y="172" width="138.60000000000002" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="97.30000000000001" y="188.5" font-size="12" text-anchor="middle" fill="#191919">풀이 … \boxed{20}</text>
+<rect x="171.60000000000002" y="172" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="190.60000000000002" y="188.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="172" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="560" y="189" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<rect x="633" y="172" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="189" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="188.5" font-size="12" fill="#666666">글로 끝남, 오답</text>
+<rect x="28" y="206" width="59.400000000000006" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="57.7" y="222.5" font-size="12" text-anchor="middle" fill="#191919">풀이 …</text>
+<rect x="92.4" y="206" width="45.0" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="114.9" y="222.5" font-size="12" text-anchor="middle" fill="#ffffff">그림</text>
+<rect x="142.4" y="206" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="161.4" y="222.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="206" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="560" y="223" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<rect x="633" y="206" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="650" y="223" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<text x="730" y="222.5" font-size="12" fill="#666666">그림으로 끝남</text>
+<rect x="28" y="240" width="152.60000000000002" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="104.30000000000001" y="256.5" font-size="12" text-anchor="middle" fill="#191919">풀이 … 풀이 … 풀이 …</text>
+<rect x="185.60000000000002" y="240" width="45.0" height="24" rx="5" fill="#ffffff" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="208.10000000000002" y="256.5" font-size="12" text-anchor="middle" fill="#191919">잘림</text>
+<rect x="543" y="240" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="560" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<rect x="633" y="240" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="650" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<text x="730" y="256.5" font-size="12" fill="#666666">토큰 한도</text>
+<text x="16" y="310" font-size="13.5" font-weight="600" fill="#191919">그리기 과제 (t2i)</text>
+<text x="560" y="310" font-size="12" font-weight="600" fill="#666666" text-anchor="middle">R_과제</text>
+<text x="650" y="310" font-size="12" font-weight="600" fill="#666666" text-anchor="middle">R_모달리티</text>
+<text x="730" y="310" font-size="12" font-weight="600" fill="#666666" text-anchor="start">설명</text>
+<line x1="16" y1="318" x2="994" y2="318" stroke="#e6e6e6"/>
+<rect x="28" y="328" width="161.3" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="108.65" y="344.5" font-size="12" text-anchor="middle" fill="#ffffff">그림 (프롬프트와 맞음)</text>
+<rect x="194.3" y="328" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="213.3" y="344.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="328" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="560" y="345" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="633" y="328" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="345" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="344.5" font-size="12" fill="#666666">그림으로 끝남, 내용 맞음</text>
+<rect x="28" y="362" width="106.40000000000002" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="81.20000000000002" y="378.5" font-size="12" text-anchor="middle" fill="#191919">OK, drawing.</text>
+<rect x="139.40000000000003" y="362" width="91.60000000000001" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="185.20000000000005" y="378.5" font-size="12" text-anchor="middle" fill="#ffffff">그림 (맞음)</text>
+<rect x="236.00000000000006" y="362" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="255.00000000000006" y="378.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="362" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="560" y="379" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="633" y="362" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="379" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="378.5" font-size="12" fill="#666666">앞의 글은 허용</text>
+<rect x="28" y="396" width="91.60000000000001" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="73.80000000000001" y="412.5" font-size="12" text-anchor="middle" fill="#ffffff">그림 (맞음)</text>
+<rect x="124.60000000000001" y="396" width="41.6" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="145.4" y="412.5" font-size="12" text-anchor="middle" fill="#191919">yes</text>
+<rect x="171.20000000000002" y="396" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="190.20000000000002" y="412.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="396" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="560" y="413" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="633" y="396" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="650" y="413" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<text x="730" y="412.5" font-size="12" fill="#666666">그림 뒤 군더더기 글</text>
+<rect x="28" y="430" width="91.60000000000001" height="24" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="73.80000000000001" y="446.5" font-size="12" text-anchor="middle" fill="#ffffff">그림 (틀림)</text>
+<rect x="124.60000000000001" y="430" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="143.60000000000002" y="446.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="430" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="560" y="447" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<rect x="633" y="430" width="34" height="24" rx="5" fill="#1652a0"/>
+<text x="650" y="447" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">1</text>
+<text x="730" y="446.5" font-size="12" fill="#666666">그림으로 끝남, 내용 틀림</text>
+<rect x="28" y="464" width="142.40000000000003" height="24" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="99.20000000000002" y="480.5" font-size="12" text-anchor="middle" fill="#191919">A red circle is …</text>
+<rect x="175.40000000000003" y="464" width="38" height="24" rx="5" fill="#f3f3f3" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="194.40000000000003" y="480.5" font-size="12" text-anchor="middle" fill="#191919">끝</text>
+<rect x="543" y="464" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="560" y="481" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<rect x="633" y="464" width="34" height="24" rx="5" fill="#f3f7fd"/>
+<text x="650" y="481" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">0</text>
+<text x="730" y="480.5" font-size="12" fill="#666666">그림 없음</text>
+<text x="16" y="534" font-size="12" fill="#666666">파란 칸 = 그림 블록 (&lt;im_start&gt;&lt;S2&gt; + 그림 토큰 81 개 + &lt;im_end&gt;).  "끝" = 턴 종료 토큰.</text>
+</svg>
