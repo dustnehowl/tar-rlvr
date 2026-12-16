@@ -29,20 +29,24 @@ def blue(v):  # sequential, one hue, light -> dark
     return "#%02x%02x%02x" % tuple(round(a + (b - a) * v) for a, b in zip(lo, hi))
 
 
-def heatmap():
+def heatmap(rows=None, fams=None, acc_=None, title="그림 넣는 방식별 정답률 (base Tar-7B, greedy, 칸마다 40장)",
+            sub="생성한 글을 채점. 색이 진할수록 정답률이 높다. 답은 그림에만 있다.",
+            foot="찍기 확률: 원 개수 1/6 · 색 1/6 · 도형 1/4 · 큰 글자 1/8 · 작은 라벨 ≈ 0.   40장 기준 표준오차는 최대 약 0.08.",
+            out="accuracy_heatmap.svg"):
+    rows, fams, acc_ = rows or ROWS, fams or FAMS, acc_ or acc
     LW, CW, CH, TOP, GAP = 390, 104, 34, 78, 14
-    groups = list(dict.fromkeys(g for g, _, _ in ROWS))
-    H = TOP + len(ROWS) * (CH + 2) + (len(groups) - 1) * GAP + len(groups) * 22 + 46
-    W = LW + len(FAMS) * (CW + 2) + 24
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" {FONT} role="img" aria-label="그림 넣는 방식별 정답률">',
+    groups = list(dict.fromkeys(g for g, _, _ in rows))
+    H = TOP + len(rows) * (CH + 2) + (len(groups) - 1) * GAP + len(groups) * 24 + 46
+    W = LW + len(fams) * (CW + 2) + 24
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" {FONT} role="img" aria-label="{E(title)}">',
          f'<rect width="{W}" height="{H}" fill="{SURF}"/>',
-         f'<text x="16" y="28" font-size="17" font-weight="600" fill="{INK}">그림 넣는 방식별 정답률 (base Tar-7B, greedy, 칸마다 40장)</text>',
-         f'<text x="16" y="48" font-size="12.5" fill="{INK2}">색이 진할수록 정답률이 높다. 답은 그림에만 있다.</text>']
-    for j, (f, name) in enumerate(FAMS):
+         f'<text x="16" y="28" font-size="17" font-weight="600" fill="{INK}">{E(title)}</text>',
+         f'<text x="16" y="48" font-size="12.5" fill="{INK2}">{E(sub)}</text>']
+    for j, (f, name) in enumerate(fams):
         x = LW + j * (CW + 2) + CW / 2
         o.append(f'<text x="{x}" y="{TOP - 8}" font-size="13" font-weight="600" text-anchor="middle" fill="{INK}">{E(name)}</text>')
     y = TOP; prev = None
-    for g, c, label in ROWS:
+    for g, c, label in rows:
         if g != prev:
             if prev is not None:
                 y += GAP
@@ -50,14 +54,36 @@ def heatmap():
             o.append(f'<line x1="16" y1="{y + 20}" x2="{W - 16}" y2="{y + 20}" stroke="{GRID}"/>')
             y += 24; prev = g
         o.append(f'<text x="28" y="{y + CH / 2 + 4.5}" font-size="13" fill="{INK}">{E(label)}</text>')
-        for j, (f, _) in enumerate(FAMS):
-            v = acc[(c, f)]; x = LW + j * (CW + 2)
+        for j, (f, _) in enumerate(fams):
+            v = acc_[(c, f)]; x = LW + j * (CW + 2)
             o.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="4" fill="{blue(v)}"><title>{E(label)} / {f}: {v:.3f}</title></rect>')
             o.append(f'<text x="{x + CW / 2}" y="{y + CH / 2 + 5}" font-size="14" font-weight="600" text-anchor="middle" fill="{"#ffffff" if v >= 0.55 else INK}">{v:.2f}</text>')
         y += CH + 2
-    o.append(f'<text x="16" y="{y + 26}" font-size="12" fill="{INK2}">찍기 확률: 원 개수 1/6 · 색 1/6 · 도형 1/4 · 큰 글자 1/8 · 작은 라벨 ≈ 0.   40장 기준 표준오차는 최대 약 0.08.</text>')
+    o.append(f'<text x="16" y="{y + 26}" font-size="12" fill="{INK2}">{E(foot)}</text>')
     o.append("</svg>")
-    open(f"{D}/accuracy_heatmap.svg", "w").write("\n".join(o))
+    open(f"{D}/{out}", "w").write("\n".join(o))
+
+
+def heatmap_prob():
+    P = [json.loads(l) for l in open(f"{D}/records_prob.jsonl")]
+    rows = [
+        ("그림 없음", "no_image", "질문만 (항상 같은 답)"),
+        ("user 턴에 그림", "user_bare_S0", "A. 감싸지 않음 · 729토큰  ← Tar 원래 형식"),
+        ("user 턴에 그림", "user_wrapped_S0", "B. 감쌈 · 729토큰"),
+        ("user 턴에 그림", "user_bare_S2", "A. 감싸지 않음 · 81토큰"),
+        ("user 턴에 그림", "user_wrapped_S2", "B. 감쌈 · 81토큰"),
+        ("assistant 턴에 그림", "asst_wrapped_S0", "C. …Looking at the image, the answer is · 729토큰"),
+        ("assistant 턴에 그림", "asst_wrapped_S2", "C. …Looking at the image, the answer is · 81토큰"),
+        ("assistant 턴에 그림", "asst_wrapped_plain_S0", "C. …The answer is · 729토큰"),
+        ("assistant 턴에 그림", "asst_wrapped_plain_S2", "C. …The answer is · 81토큰"),
+        ("그린 그림을 user 턴에 다시 넣기", "reuser_bare_S0", "D. 729토큰"),
+        ("그린 그림을 user 턴에 다시 넣기", "reuser_bare_S2", "D. 81토큰"),
+    ]
+    fams = FAMS[:4]
+    a = {(c, f): sum(x["ok_raw"] for x in P if x["cond"] == c and x["family"] == f) / 40 for _, c, _ in rows for f, _ in fams}
+    heatmap(rows, fams, a, "후보 확률로 채점한 정답률 (base Tar-7B, 칸마다 40장)",
+            "생성 없이, 답 자리에서 후보 토큰 중 logit 이 가장 높은 것을 답으로 본다 (보정 없음).",
+            "모델이 그 자리에서 실제로 후보를 낼지는 별개다 (본문의 'EOS·그림 토큰 확률' 표).", "accuracy_prob_heatmap.svg")
 
 
 def layouts():
@@ -106,5 +132,5 @@ def layouts():
     open(f"{D}/prompt_layouts.svg", "w").write("\n".join(o))
 
 
-heatmap(); layouts()
+heatmap(); heatmap_prob(); layouts()
 print("wrote", os.listdir(D))

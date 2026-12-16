@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 650" width="944" height="650" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="그림 넣는 방식별 정답률">
-<rect width="944" height="650" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 658" width="944" height="658" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="그림 넣는 방식별 정답률 (base Tar-7B, greedy, 칸마다 40장)">
+<rect width="944" height="658" fill="#ffffff"/>
 <text x="16" y="28" font-size="17" font-weight="600" fill="#191919">그림 넣는 방식별 정답률 (base Tar-7B, greedy, 칸마다 40장)</text>
-<text x="16" y="48" font-size="12.5" fill="#666666">색이 진할수록 정답률이 높다. 답은 그림에만 있다.</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">생성한 글을 채점. 색이 진할수록 정답률이 높다. 답은 그림에만 있다.</text>
 <text x="442.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">원 개수</text>
 <text x="548.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">사각형 색</text>
 <text x="654.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">도형 종류</text>

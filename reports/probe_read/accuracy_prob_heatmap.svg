@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 658" width="838" height="658" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="후보 확률로 채점한 정답률 (base Tar-7B, 칸마다 40장)">
+<rect width="838" height="658" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" font-weight="600" fill="#191919">후보 확률로 채점한 정답률 (base Tar-7B, 칸마다 40장)</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">생성 없이, 답 자리에서 후보 토큰 중 logit 이 가장 높은 것을 답으로 본다 (보정 없음).</text>
+<text x="442.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">원 개수</text>
+<text x="548.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">사각형 색</text>
+<text x="654.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">도형 종류</text>
+<text x="760.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">큰 글자</text>
+<text x="16" y="93" font-size="12.5" font-weight="600" fill="#666666">그림 없음</text>
+<line x1="16" y1="98" x2="822" y2="98" stroke="#e6e6e6"/>
+<text x="28" y="123.5" font-size="13" fill="#191919">질문만 (항상 같은 답)</text>
+<rect x="390" y="102" width="104" height="34" rx="4" fill="#d2deef"><title>질문만 (항상 같은 답) / count: 0.150</title></rect>
+<text x="442.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.15</text>
+<rect x="496" y="102" width="104" height="34" rx="4" fill="#b6cae3"><title>질문만 (항상 같은 답) / color: 0.275</title></rect>
+<text x="548.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.28</text>
+<rect x="602" y="102" width="104" height="34" rx="4" fill="#c7d6ea"><title>질문만 (항상 같은 답) / shape: 0.200</title></rect>
+<text x="654.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.20</text>
+<rect x="708" y="102" width="104" height="34" rx="4" fill="#d7e2f1"><title>질문만 (항상 같은 답) / letter: 0.125</title></rect>
+<text x="760.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.12</text>
+<text x="16" y="167" font-size="12.5" font-weight="600" fill="#666666">user 턴에 그림</text>
+<line x1="16" y1="172" x2="822" y2="172" stroke="#e6e6e6"/>
+<text x="28" y="197.5" font-size="13" fill="#191919">A. 감싸지 않음 · 729토큰  ← Tar 원래 형식</text>
+<rect x="390" y="176" width="104" height="34" rx="4" fill="#5884bc"><title>A. 감싸지 않음 · 729토큰  ← Tar 원래 형식 / count: 0.700</title></rect>
+<text x="442.0" y="198.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.70</text>
+<rect x="496" y="176" width="104" height="34" rx="4" fill="#215aa5"><title>A. 감싸지 않음 · 729토큰  ← Tar 원래 형식 / color: 0.950</title></rect>
+<text x="548.0" y="198.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="176" width="104" height="34" rx="4" fill="#1652a0"><title>A. 감싸지 않음 · 729토큰  ← Tar 원래 형식 / shape: 1.000</title></rect>
+<text x="654.0" y="198.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="176" width="104" height="34" rx="4" fill="#1652a0"><title>A. 감싸지 않음 · 729토큰  ← Tar 원래 형식 / letter: 1.000</title></rect>
+<text x="760.0" y="198.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<text x="28" y="233.5" font-size="13" fill="#191919">B. 감쌈 · 729토큰</text>
+<rect x="390" y="212" width="104" height="34" rx="4" fill="#7498c8"><title>B. 감쌈 · 729토큰 / count: 0.575</title></rect>
+<text x="442.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.57</text>
+<rect x="496" y="212" width="104" height="34" rx="4" fill="#215aa5"><title>B. 감쌈 · 729토큰 / color: 0.950</title></rect>
+<text x="548.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="212" width="104" height="34" rx="4" fill="#1652a0"><title>B. 감쌈 · 729토큰 / shape: 1.000</title></rect>
+<text x="654.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="212" width="104" height="34" rx="4" fill="#1652a0"><title>B. 감쌈 · 729토큰 / letter: 1.000</title></rect>
+<text x="760.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<text x="28" y="269.5" font-size="13" fill="#191919">A. 감싸지 않음 · 81토큰</text>
+<rect x="390" y="248" width="104" height="34" rx="4" fill="#6990c3"><title>A. 감싸지 않음 · 81토큰 / count: 0.625</title></rect>
+<text x="442.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<rect x="496" y="248" width="104" height="34" rx="4" fill="#376bae"><title>A. 감싸지 않음 · 81토큰 / color: 0.850</title></rect>
+<text x="548.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.85</text>
+<rect x="602" y="248" width="104" height="34" rx="4" fill="#1652a0"><title>A. 감싸지 않음 · 81토큰 / shape: 1.000</title></rect>
+<text x="654.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="248" width="104" height="34" rx="4" fill="#1c56a2"><title>A. 감싸지 않음 · 81토큰 / letter: 0.975</title></rect>
+<text x="760.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.97</text>
+<text x="28" y="305.5" font-size="13" fill="#191919">B. 감쌈 · 81토큰</text>
+<rect x="390" y="284" width="104" height="34" rx="4" fill="#8aa9d1"><title>B. 감쌈 · 81토큰 / count: 0.475</title></rect>
+<text x="442.0" y="306.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.47</text>
+<rect x="496" y="284" width="104" height="34" rx="4" fill="#3d6fb0"><title>B. 감쌈 · 81토큰 / color: 0.825</title></rect>
+<text x="548.0" y="306.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.82</text>
+<rect x="602" y="284" width="104" height="34" rx="4" fill="#1652a0"><title>B. 감쌈 · 81토큰 / shape: 1.000</title></rect>
+<text x="654.0" y="306.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="284" width="104" height="34" rx="4" fill="#3267ac"><title>B. 감쌈 · 81토큰 / letter: 0.875</title></rect>
+<text x="760.0" y="306.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.88</text>
+<text x="16" y="349" font-size="12.5" font-weight="600" fill="#666666">assistant 턴에 그림</text>
+<line x1="16" y1="354" x2="822" y2="354" stroke="#e6e6e6"/>
+<text x="28" y="379.5" font-size="13" fill="#191919">C. …Looking at the image, the answer is · 729토큰</text>
+<rect x="390" y="358" width="104" height="34" rx="4" fill="#d7e2f1"><title>C. …Looking at the image, the answer is · 729토큰 / count: 0.125</title></rect>
+<text x="442.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.12</text>
+<rect x="496" y="358" width="104" height="34" rx="4" fill="#7fa0cc"><title>C. …Looking at the image, the answer is · 729토큰 / color: 0.525</title></rect>
+<text x="548.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.53</text>
+<rect x="602" y="358" width="104" height="34" rx="4" fill="#b6cae3"><title>C. …Looking at the image, the answer is · 729토큰 / shape: 0.275</title></rect>
+<text x="654.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.28</text>
+<rect x="708" y="358" width="104" height="34" rx="4" fill="#a6bddc"><title>C. …Looking at the image, the answer is · 729토큰 / letter: 0.350</title></rect>
+<text x="760.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.35</text>
+<text x="28" y="415.5" font-size="13" fill="#191919">C. …Looking at the image, the answer is · 81토큰</text>
+<rect x="390" y="394" width="104" height="34" rx="4" fill="#d7e2f1"><title>C. …Looking at the image, the answer is · 81토큰 / count: 0.125</title></rect>
+<text x="442.0" y="416.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.12</text>
+<rect x="496" y="394" width="104" height="34" rx="4" fill="#a0b9da"><title>C. …Looking at the image, the answer is · 81토큰 / color: 0.375</title></rect>
+<text x="548.0" y="416.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.38</text>
+<rect x="602" y="394" width="104" height="34" rx="4" fill="#c7d6ea"><title>C. …Looking at the image, the answer is · 81토큰 / shape: 0.200</title></rect>
+<text x="654.0" y="416.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.20</text>
+<rect x="708" y="394" width="104" height="34" rx="4" fill="#bccee6"><title>C. …Looking at the image, the answer is · 81토큰 / letter: 0.250</title></rect>
+<text x="760.0" y="416.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.25</text>
+<text x="28" y="451.5" font-size="13" fill="#191919">C. …The answer is · 729토큰</text>
+<rect x="390" y="430" width="104" height="34" rx="4" fill="#d7e2f1"><title>C. …The answer is · 729토큰 / count: 0.125</title></rect>
+<text x="442.0" y="452.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.12</text>
+<rect x="496" y="430" width="104" height="34" rx="4" fill="#a0b9da"><title>C. …The answer is · 729토큰 / color: 0.375</title></rect>
+<text x="548.0" y="452.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.38</text>
+<rect x="602" y="430" width="104" height="34" rx="4" fill="#90add3"><title>C. …The answer is · 729토큰 / shape: 0.450</title></rect>
+<text x="654.0" y="452.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.45</text>
+<rect x="708" y="430" width="104" height="34" rx="4" fill="#c7d6ea"><title>C. …The answer is · 729토큰 / letter: 0.200</title></rect>
+<text x="760.0" y="452.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.20</text>
+<text x="28" y="487.5" font-size="13" fill="#191919">C. …The answer is · 81토큰</text>
+<rect x="390" y="466" width="104" height="34" rx="4" fill="#d7e2f1"><title>C. …The answer is · 81토큰 / count: 0.125</title></rect>
+<text x="442.0" y="488.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.12</text>
+<rect x="496" y="466" width="104" height="34" rx="4" fill="#95b1d5"><title>C. …The answer is · 81토큰 / color: 0.425</title></rect>
+<text x="548.0" y="488.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.42</text>
+<rect x="602" y="466" width="104" height="34" rx="4" fill="#8aa9d1"><title>C. …The answer is · 81토큰 / shape: 0.475</title></rect>
+<text x="654.0" y="488.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.47</text>
+<rect x="708" y="466" width="104" height="34" rx="4" fill="#6990c3"><title>C. …The answer is · 81토큰 / letter: 0.625</title></rect>
+<text x="760.0" y="488.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<text x="16" y="531" font-size="12.5" font-weight="600" fill="#666666">그린 그림을 user 턴에 다시 넣기</text>
+<line x1="16" y1="536" x2="822" y2="536" stroke="#e6e6e6"/>
+<text x="28" y="561.5" font-size="13" fill="#191919">D. 729토큰</text>
+<rect x="390" y="540" width="104" height="34" rx="4" fill="#bccee6"><title>D. 729토큰 / count: 0.250</title></rect>
+<text x="442.0" y="562.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.25</text>
+<rect x="496" y="540" width="104" height="34" rx="4" fill="#215aa5"><title>D. 729토큰 / color: 0.950</title></rect>
+<text x="548.0" y="562.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="540" width="104" height="34" rx="4" fill="#799cca"><title>D. 729토큰 / shape: 0.550</title></rect>
+<text x="654.0" y="562.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.55</text>
+<rect x="708" y="540" width="104" height="34" rx="4" fill="#3d6fb0"><title>D. 729토큰 / letter: 0.825</title></rect>
+<text x="760.0" y="562.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.82</text>
+<text x="28" y="597.5" font-size="13" fill="#191919">D. 81토큰</text>
+<rect x="390" y="576" width="104" height="34" rx="4" fill="#a6bddc"><title>D. 81토큰 / count: 0.350</title></rect>
+<text x="442.0" y="598.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.35</text>
+<rect x="496" y="576" width="104" height="34" rx="4" fill="#6990c3"><title>D. 81토큰 / color: 0.625</title></rect>
+<text x="548.0" y="598.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<rect x="602" y="576" width="104" height="34" rx="4" fill="#799cca"><title>D. 81토큰 / shape: 0.550</title></rect>
+<text x="654.0" y="598.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.55</text>
+<rect x="708" y="576" width="104" height="34" rx="4" fill="#6990c3"><title>D. 81토큰 / letter: 0.625</title></rect>
+<text x="760.0" y="598.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<text x="16" y="638" font-size="12" fill="#666666">모델이 그 자리에서 실제로 후보를 낼지는 별개다 (본문의 'EOS·그림 토큰 확률' 표).</text>
+</svg>
