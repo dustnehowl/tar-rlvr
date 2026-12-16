@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" width="760" height="398" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="SFT 학습 샘플과 loss 를 거는 위치">
+<rect width="760" height="398" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" font-weight="600" fill="#191919">SFT 학습 샘플 하나와 loss 를 거는 위치</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">주황 테두리 = loss 가 걸리는 토큰. 나머지는 입력으로만 들어간다 (label = -100).</text>
+<rect x="16" y="70" width="245.5999999999999" height="56" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="85" font-size="11" font-weight="600" fill="#666666">system</text>
+<rect x="26" y="92" width="225.5999999999999" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="138.79999999999995" y="109.5" font-size="12" text-anchor="middle" fill="#191919">You are a helpful assistant.</text>
+<rect x="16" y="138" width="685.9999999999995" height="56" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="153" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="26" y="160" width="261.59999999999985" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="156.79999999999993" y="177.5" font-size="12" text-anchor="middle" fill="#191919">What sport are the girls playing?</text>
+<rect x="293.59999999999985" y="160" width="398.39999999999964" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="492.79999999999967" y="177.5" font-size="12" text-anchor="middle" fill="#191919">↵ Answer the question using a single word or phrase.</text>
+<rect x="16" y="206" width="707.6000000000001" height="56" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="221" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="26" y="228" width="96.00000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="74.0" y="245.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_start&gt;</text>
+<rect x="128.0" y="228" width="121.00000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="245.5" font-size="12" text-anchor="middle" fill="#191919">&lt;S0&gt; 또는 &lt;S2&gt;</text>
+<rect x="255.0" y="228" width="149.8" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="329.9" y="245.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × 729 또는 81</text>
+<rect x="410.8" y="228" width="81.60000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="451.6" y="245.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_end&gt;</text>
+<rect x="498.40000000000003" y="228" width="40" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="518.4000000000001" y="245.5" font-size="12" text-anchor="middle" fill="#191919">↵</text>
+<rect x="544.4000000000001" y="228" width="67.2" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="578.0000000000001" y="245.5" font-size="12" text-anchor="middle" fill="#191919">soccer</text>
+<rect x="617.6000000000001" y="228" width="96.00000000000001" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="665.6000000000001" y="245.5" font-size="12" text-anchor="middle" fill="#191919">&lt;|im_end|&gt;</text>
+<path d="M26 270 v8 H492.40000000000003 v-8" fill="none" stroke="#666666" stroke-width="1.5"/>
+<path d="M498.40000000000003 270 v8 H713.6000000000001 v-8" fill="none" stroke="#f47230" stroke-width="1.5"/>
+<text x="26" y="298" font-size="13" font-weight="600" fill="#191919">loss 없음</text>
+<text x="26" y="316" font-size="12" fill="#666666">그릴지 말지, 어떤 크기로, 무엇을 그릴지는</text>
+<text x="26" y="332" font-size="12" fill="#666666">학습하지 않는다. 정답 그림을 넣어 준다.</text>
+<text x="498.40000000000003" y="298" font-size="13" font-weight="600" fill="#191919">loss 있음</text>
+<text x="498.40000000000003" y="316" font-size="12" fill="#666666">그림 뒤에 글을 이어 쓰고,</text>
+<text x="498.40000000000003" y="332" font-size="12" fill="#666666">그림 내용으로 답하는 것만 학습한다.</text>
+<rect x="16" y="366" width="22" height="14" rx="3" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="46" y="378" font-size="12" fill="#666666">그림 토큰 &lt;I…&gt;</text>
+<rect x="200" y="366" width="22" height="14" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="230" y="378" font-size="12" fill="#666666">그림 경계 토큰</text>
+<rect x="400" y="366" width="22" height="14" rx="3" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="430" y="378" font-size="12" fill="#666666">넣어 준 글</text>
+<rect x="560" y="366" width="22" height="14" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+<text x="590" y="378" font-size="12" fill="#666666">loss 가 걸리는 토큰</text>
+</svg>
