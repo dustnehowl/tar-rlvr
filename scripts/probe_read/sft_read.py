@@ -115,7 +115,7 @@ def predict(family, text):   # same rules as run_torch2.py
         hits = [(t.lower().find(o), o) for o in OPTS[family] if o in t.lower()]
         return min(hits)[1] if hits else None
     if family == "letter":
-        caps = re.findall(r"(?<![A-Za-z])[A-Z](?![A-Za-z])", t)
+        caps = re.findall(r"(?<![A-Za-z])[A-Z](?![A-Za-z])", t)   # case-sensitive, as in the probe report; see sft_rescore.py
         return caps[0] if caps else None
     t = re.sub(r"\b(and|the|answer|is|are|letters?|vertices|vertex|labels?|labeled|triangle|three)\b", " ", t, flags=re.I)
     m = re.findall(r"(?<![A-Za-z])[A-Za-z]{1,3}(?![A-Za-z])", t)

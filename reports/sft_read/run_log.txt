@@ -1,0 +1,24 @@
+[sft] encoded 2344 VQA rows (469 yes/no)
+[sft] train 2144  val 200  probes 200  gsm 100
+[sft] == base: probes accuracy (n=40 per cell)
+[sft] == base: held-out VQA exact match (n=200)
+[sft] == base: draw propensity on 100 GSM8K questions: mean P(<im_start>) at first token 0.0347, greedy 48 tokens containing <im_start> 0.03;  e.g. 'She eats 3 x 7 = 21 eggs every week.\nThus, she bakes 16 - 21 = -5 eggs every day'
+[sft] base eval 71s; peak GiB 17.5
+trainable params: 80,740,352 || all params: 8,163,301,888 || trainable%: 0.9891
+[sft] step 1/250 loss 21.2472  1s  peak GiB 50.3
+[sft] step 25/250 loss 8.8609  32s  peak GiB 51.3
+[sft] step 50/250 loss 0.9890  64s  peak GiB 51.3
+[sft] step 75/250 loss 0.7605  95s  peak GiB 51.3
+[sft] step 100/250 loss 0.5000  126s  peak GiB 51.3
+[sft] step 125/250 loss 0.6436  159s  peak GiB 51.3
+[sft] step 150/250 loss 0.6041  191s  peak GiB 51.3
+[sft] step 175/250 loss 0.6331  223s  peak GiB 51.3
+[sft] step 200/250 loss 0.7305  255s  peak GiB 51.3
+[sft] step 225/250 loss 0.6701  287s  peak GiB 51.3
+[sft] step 250/250 loss 0.6062  321s  peak GiB 51.3
+[sft] training done in 322s; samples seen 2000
+[sft] == sft: probes accuracy (n=40 per cell)
+[sft] == sft: held-out VQA exact match (n=200)
+[sft] == sft: draw propensity on 100 GSM8K questions: mean P(<im_start>) at first token 0.0010, greedy 48 tokens containing <im_start> 0.00;  e.g. 'She eats 3 eggs for breakfast and bakes 4 eggs for muffins, so she uses 3+4 = 7 '
+[sft] sft eval 114s; peak GiB 51.3
+[sft] DONE

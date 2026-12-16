@@ -46,3 +46,27 @@ for lx, (fill, stroke, sw, t) in zip((16, 200, 400, 560), [(IMG, IMG, 1.5, "그�
     o.append(f'<text x="{lx + 30}" y="{ly}" font-size="12" fill="{INK2}">{E(t)}</text>')
 o.append("</svg>")
 open("reports/sft_read/sample_format.svg", "w").write("\n".join(o))
+
+
+def results():
+    """Before/after heatmap from reports/sft_read/summary_{base,sft}.json (letter = case-insensitive, sft_rescore.py)."""
+    import json, os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_figures as mf
+    S = {t: json.load(open(f"reports/sft_read/summary_{t}.json")) for t in ("base", "sft")}
+    rows, acc = [], {}
+    for s, n in ((0, "729토큰"), (2, "81토큰")):
+        for cond, cn in (("user_bare", "user 턴 (참고)"), ("asst_free", "assistant 턴, 뒤를 비워 둠")):
+            for t, tn in (("base", "SFT 전"), ("sft", "SFT 후")):
+                key = f"{t}:{cond}_S{s}"; rows.append((f"{cn} · {n}", key, tn))
+                v = S[t][f"probe/{cond}_S{s}"]
+                for f, _ in mf.FAMS:
+                    acc[(key, f)] = v["letter_ci"] if f == "letter" else v[f]
+    mf.D = "reports/sft_read"
+    mf.heatmap(rows, mf.FAMS, acc, "읽기 SFT 전후 probe 정답률 (Tar-7B, greedy, 칸마다 40장)",
+               "assistant 턴에 정답 그림만 두고 아무 제약 없이 생성. 큰 글자는 대소문자를 무시하고 채점.",
+               "probe 그림은 학습에 쓰지 않았다. SFT: 일반 VQA 2,000건, LoRA r32, 250 step, loss 는 그림 뒤 글에만.", "before_after_heatmap.svg")
+
+
+if __name__ == "__main__":
+    results()

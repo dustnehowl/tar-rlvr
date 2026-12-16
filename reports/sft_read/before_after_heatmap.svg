@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 550" width="944" height="550" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="읽기 SFT 전후 probe 정답률 (Tar-7B, greedy, 칸마다 40장)">
+<rect width="944" height="550" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" font-weight="600" fill="#191919">읽기 SFT 전후 probe 정답률 (Tar-7B, greedy, 칸마다 40장)</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">assistant 턴에 정답 그림만 두고 아무 제약 없이 생성. 큰 글자는 대소문자를 무시하고 채점.</text>
+<text x="442.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">원 개수</text>
+<text x="548.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">사각형 색</text>
+<text x="654.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">도형 종류</text>
+<text x="760.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">큰 글자</text>
+<text x="866.0" y="70" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">작은 라벨 3개</text>
+<text x="16" y="93" font-size="12.5" font-weight="600" fill="#666666">user 턴 (참고) · 729토큰</text>
+<line x1="16" y1="98" x2="928" y2="98" stroke="#e6e6e6"/>
+<text x="28" y="123.5" font-size="13" fill="#191919">SFT 전</text>
+<rect x="390" y="102" width="104" height="34" rx="4" fill="#4273b3"><title>SFT 전 / count: 0.800</title></rect>
+<text x="442.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.80</text>
+<rect x="496" y="102" width="104" height="34" rx="4" fill="#215aa5"><title>SFT 전 / color: 0.950</title></rect>
+<text x="548.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="102" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 전 / shape: 1.000</title></rect>
+<text x="654.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="102" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 전 / letter: 1.000</title></rect>
+<text x="760.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="814" y="102" width="104" height="34" rx="4" fill="#6990c3"><title>SFT 전 / labels: 0.625</title></rect>
+<text x="866.0" y="124.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<text x="28" y="159.5" font-size="13" fill="#191919">SFT 후</text>
+<rect x="390" y="138" width="104" height="34" rx="4" fill="#4d7bb7"><title>SFT 후 / count: 0.750</title></rect>
+<text x="442.0" y="160.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.75</text>
+<rect x="496" y="138" width="104" height="34" rx="4" fill="#215aa5"><title>SFT 후 / color: 0.950</title></rect>
+<text x="548.0" y="160.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="138" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / shape: 1.000</title></rect>
+<text x="654.0" y="160.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="138" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / letter: 1.000</title></rect>
+<text x="760.0" y="160.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="814" y="138" width="104" height="34" rx="4" fill="#6990c3"><title>SFT 후 / labels: 0.625</title></rect>
+<text x="866.0" y="160.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<text x="16" y="203" font-size="12.5" font-weight="600" fill="#666666">assistant 턴, 뒤를 비워 둠 · 729토큰</text>
+<line x1="16" y1="208" x2="928" y2="208" stroke="#e6e6e6"/>
+<text x="28" y="233.5" font-size="13" fill="#191919">SFT 전</text>
+<rect x="390" y="212" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / count: 0.000</title></rect>
+<text x="442.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="496" y="212" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / color: 0.000</title></rect>
+<text x="548.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="602" y="212" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / shape: 0.000</title></rect>
+<text x="654.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="708" y="212" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / letter: 0.000</title></rect>
+<text x="760.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="814" y="212" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / labels: 0.000</title></rect>
+<text x="866.0" y="234.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<text x="28" y="269.5" font-size="13" fill="#191919">SFT 후</text>
+<rect x="390" y="248" width="104" height="34" rx="4" fill="#6990c3"><title>SFT 후 / count: 0.625</title></rect>
+<text x="442.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.62</text>
+<rect x="496" y="248" width="104" height="34" rx="4" fill="#215aa5"><title>SFT 후 / color: 0.950</title></rect>
+<text x="548.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="602" y="248" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / shape: 1.000</title></rect>
+<text x="654.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="248" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / letter: 1.000</title></rect>
+<text x="760.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="814" y="248" width="104" height="34" rx="4" fill="#7fa0cc"><title>SFT 후 / labels: 0.525</title></rect>
+<text x="866.0" y="270.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.53</text>
+<text x="16" y="313" font-size="12.5" font-weight="600" fill="#666666">user 턴 (참고) · 81토큰</text>
+<line x1="16" y1="318" x2="928" y2="318" stroke="#e6e6e6"/>
+<text x="28" y="343.5" font-size="13" fill="#191919">SFT 전</text>
+<rect x="390" y="322" width="104" height="34" rx="4" fill="#5e88be"><title>SFT 전 / count: 0.675</title></rect>
+<text x="442.0" y="344.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.68</text>
+<rect x="496" y="322" width="104" height="34" rx="4" fill="#3d6fb0"><title>SFT 전 / color: 0.825</title></rect>
+<text x="548.0" y="344.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.82</text>
+<rect x="602" y="322" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 전 / shape: 1.000</title></rect>
+<text x="654.0" y="344.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="322" width="104" height="34" rx="4" fill="#275ea7"><title>SFT 전 / letter: 0.925</title></rect>
+<text x="760.0" y="344.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.93</text>
+<rect x="814" y="322" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / labels: 0.000</title></rect>
+<text x="866.0" y="344.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<text x="28" y="379.5" font-size="13" fill="#191919">SFT 후</text>
+<rect x="390" y="358" width="104" height="34" rx="4" fill="#7498c8"><title>SFT 후 / count: 0.575</title></rect>
+<text x="442.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.57</text>
+<rect x="496" y="358" width="104" height="34" rx="4" fill="#376bae"><title>SFT 후 / color: 0.850</title></rect>
+<text x="548.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.85</text>
+<rect x="602" y="358" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / shape: 1.000</title></rect>
+<text x="654.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="358" width="104" height="34" rx="4" fill="#215aa5"><title>SFT 후 / letter: 0.950</title></rect>
+<text x="760.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="814" y="358" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 후 / labels: 0.000</title></rect>
+<text x="866.0" y="380.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<text x="16" y="423" font-size="12.5" font-weight="600" fill="#666666">assistant 턴, 뒤를 비워 둠 · 81토큰</text>
+<line x1="16" y1="428" x2="928" y2="428" stroke="#e6e6e6"/>
+<text x="28" y="453.5" font-size="13" fill="#191919">SFT 전</text>
+<rect x="390" y="432" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / count: 0.000</title></rect>
+<text x="442.0" y="454.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="496" y="432" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / color: 0.000</title></rect>
+<text x="548.0" y="454.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="602" y="432" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / shape: 0.000</title></rect>
+<text x="654.0" y="454.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="708" y="432" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / letter: 0.000</title></rect>
+<text x="760.0" y="454.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<rect x="814" y="432" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 전 / labels: 0.000</title></rect>
+<text x="866.0" y="454.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<text x="28" y="489.5" font-size="13" fill="#191919">SFT 후</text>
+<rect x="390" y="468" width="104" height="34" rx="4" fill="#8aa9d1"><title>SFT 후 / count: 0.475</title></rect>
+<text x="442.0" y="490.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.47</text>
+<rect x="496" y="468" width="104" height="34" rx="4" fill="#376bae"><title>SFT 후 / color: 0.850</title></rect>
+<text x="548.0" y="490.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.85</text>
+<rect x="602" y="468" width="104" height="34" rx="4" fill="#1652a0"><title>SFT 후 / shape: 1.000</title></rect>
+<text x="654.0" y="490.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="708" y="468" width="104" height="34" rx="4" fill="#215aa5"><title>SFT 후 / letter: 0.950</title></rect>
+<text x="760.0" y="490.0" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">0.95</text>
+<rect x="814" y="468" width="104" height="34" rx="4" fill="#f3f7fd"><title>SFT 후 / labels: 0.000</title></rect>
+<text x="866.0" y="490.0" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">0.00</text>
+<text x="16" y="530" font-size="12" fill="#666666">probe 그림은 학습에 쓰지 않았다. SFT: 일반 VQA 2,000건, LoRA r32, 250 step, loss 는 그림 뒤 글에만.</text>
+</svg>
