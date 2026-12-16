@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 556" width="1120" height="556" font-family="-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="그림을 넣는 네 가지 방식">
+<rect width="1120" height="556" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" font-weight="600" fill="#191919">그림을 넣는 네 가지 방식</text>
+<text x="16" y="48" font-size="12.5" fill="#666666">모든 방식에 system 턴 "You are a helpful assistant." 가 앞에 붙는다. N = 729 (S0) 또는 81 (S2).</text>
+<text x="16" y="82" font-size="14" font-weight="600" fill="#191919">A. user 턴, 감싸지 않음</text>
+<text x="16" y="100" font-size="12" fill="#666666">Tar 공식 이해 형식 (i2t_inference.py)</text>
+<rect x="16" y="110" width="208" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="124" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="26" y="130" width="108" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="80.0" y="147.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × N</text>
+<rect x="140" y="130" width="74" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="177.0" y="147.5" font-size="12" text-anchor="middle" fill="#191919">↵ 질문</text>
+<rect x="234" y="110" width="158.4" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="244" y="124" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="244" y="130" width="138.4" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="313.2" y="147.5" font-size="12" text-anchor="middle" fill="#191919">모델이 여기부터 씀</text>
+<text x="16" y="194" font-size="14" font-weight="600" fill="#191919">B. user 턴, 감쌈</text>
+<text x="16" y="212" font-size="12" fill="#666666">그림 앞뒤에 생성용 토큰을 붙임</text>
+<rect x="16" y="222" width="426.40000000000003" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="236" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="26" y="242" width="124.80000000000003" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="88.4" y="259.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_start&gt;&lt;Sx&gt;</text>
+<rect x="156.8" y="242" width="108" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="210.8" y="259.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × N</text>
+<rect x="270.8" y="242" width="81.60000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="311.6" y="259.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_end&gt;</text>
+<rect x="358.40000000000003" y="242" width="74" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="395.40000000000003" y="259.5" font-size="12" text-anchor="middle" fill="#191919">↵ 질문</text>
+<rect x="452.40000000000003" y="222" width="158.4" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="462.40000000000003" y="236" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="462.40000000000003" y="242" width="138.4" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="531.6" y="259.5" font-size="12" text-anchor="middle" fill="#191919">모델이 여기부터 씀</text>
+<text x="16" y="306" font-size="14" font-weight="600" fill="#191919">C. assistant 턴, 감쌈</text>
+<text x="16" y="324" font-size="12" fill="#666666">11-26 실험과 같은 위치. C′ 는 그림 토큰·초반 EOS 를 막아 글을 쓰게 함</text>
+<rect x="16" y="334" width="94" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="348" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="26" y="354" width="74" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="63.0" y="371.5" font-size="12" text-anchor="middle" fill="#191919">질문</text>
+<rect x="120" y="334" width="722.7999999999998" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="130" y="348" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="130" y="354" width="124.80000000000003" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="192.4" y="371.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_start&gt;&lt;Sx&gt;</text>
+<rect x="260.8" y="354" width="108" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="314.8" y="371.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × N</text>
+<rect x="374.8" y="354" width="81.60000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="415.6" y="371.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_end&gt;</text>
+<rect x="462.40000000000003" y="354" width="290.3999999999998" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="607.5999999999999" y="371.5" font-size="12" text-anchor="middle" fill="#191919">↵ Looking at the image, the answer is</text>
+<rect x="758.7999999999998" y="354" width="74" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="795.7999999999998" y="371.5" font-size="12" text-anchor="middle" fill="#191919">모델</text>
+<text x="16" y="418" font-size="14" font-weight="600" fill="#191919">D. 그린 그림을 user 턴에 다시 넣기</text>
+<text x="16" y="436" font-size="12" fill="#666666">assistant 턴의 그림을 새 user 턴에 감싸지 않고 한 번 더 넣음</text>
+<rect x="16" y="446" width="94" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="26" y="460" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="26" y="466" width="74" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="63.0" y="483.5" font-size="12" text-anchor="middle" fill="#191919">질문</text>
+<rect x="120" y="446" width="346.40000000000003" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="130" y="460" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="130" y="466" width="124.80000000000003" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="192.4" y="483.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_start&gt;&lt;Sx&gt;</text>
+<rect x="260.8" y="466" width="108" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="314.8" y="483.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × N</text>
+<rect x="374.8" y="466" width="81.60000000000001" height="26" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="415.6" y="483.5" font-size="12" text-anchor="middle" fill="#191919">&lt;im_end&gt;</text>
+<rect x="476.40000000000003" y="446" width="481.9999999999997" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="486.40000000000003" y="460" font-size="11" font-weight="600" fill="#666666">user</text>
+<rect x="486.40000000000003" y="466" width="108" height="26" rx="5" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="540.4000000000001" y="483.5" font-size="12" text-anchor="middle" fill="#ffffff">&lt;I…&gt; × N</text>
+<rect x="600.4000000000001" y="466" width="347.9999999999997" height="26" rx="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="774.4" y="483.5" font-size="12" text-anchor="middle" fill="#191919">↵ This is the image. Now answer the question.</text>
+<rect x="968.3999999999997" y="446" width="94" height="52" rx="8" fill="#f3f3f3" stroke="#e6e6e6"/>
+<text x="978.3999999999997" y="460" font-size="11" font-weight="600" fill="#666666">assistant</text>
+<rect x="978.3999999999997" y="466" width="74" height="26" rx="5" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1015.3999999999997" y="483.5" font-size="12" text-anchor="middle" fill="#191919">모델</text>
+<rect x="16" y="522" width="22" height="14" rx="3" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="46" y="534" font-size="12" fill="#666666">그림 토큰 &lt;I…&gt;</text>
+<rect x="200" y="522" width="22" height="14" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="230" y="534" font-size="12" fill="#666666">그림 경계 토큰 (생성용)</text>
+<rect x="450" y="522" width="22" height="14" rx="3" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="480" y="534" font-size="12" fill="#666666">넣어 준 글</text>
+<rect x="620" y="522" width="22" height="14" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="650" y="534" font-size="12" fill="#666666">모델이 생성하는 부분</text>
+</svg>
