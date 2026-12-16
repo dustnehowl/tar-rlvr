@@ -2,7 +2,8 @@
 
   R = R_task + lam * R_modality          (advantage = (R - group mean) / (group std + 1e-4), group = G samples of one prompt)
 
-  text task  (GSM8K)   : R_task = final \\boxed{} number is right.          R_modality = ends (EOS) with text after the last image token
+  text task  (GSM8K, or --text-task geosym: geometry word problems without the diagram):
+  text task            : R_task = final \\boxed{} number is right.          R_modality = ends (EOS) with text after the last image token
   image task (t2i)     : R_task = judge reads the drawn attributes right.   R_modality = ends (EOS) right after a well-formed image block
   Nothing rewards or penalises drawing in the middle of a text-task answer.
   judge = the frozen base model (adapter off) reading the image tokens in the user turn.
@@ -17,6 +18,7 @@ ap.add_argument("--updates", type=int, default=120); ap.add_argument("--n-text",
 ap.add_argument("--G", type=int, default=8); ap.add_argument("--lr", type=float, default=2e-5); ap.add_argument("--temp", type=float, default=0.8)
 ap.add_argument("--max-new", type=int, default=384); ap.add_argument("--chunk", type=int, default=8); ap.add_argument("--eval-every", type=int, default=30)
 ap.add_argument("--n-eval-text", type=int, default=64); ap.add_argument("--out", default="rl"); ap.add_argument("--model", default="csuhan/Tar-7B-v0.1")
+ap.add_argument("--text-task", default="gsm8k", choices=["gsm8k", "geosym"]); ap.add_argument("--geosym", default="rl/geosym_int_text.json")
 ap.add_argument("--wandb", default="klue-re/TAR-RLVR"); ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args()
 import torch
@@ -35,6 +37,10 @@ gdir = os.path.expanduser("~/.cache/huggingface/hub/datasets--openai--gsm8k/snap
 tr = pq.read_table(glob.glob(gdir + "train-*.parquet")[0]).to_pylist(); te = pq.read_table(glob.glob(gdir + "test-*.parquet")[0]).to_pylist()
 text_train = [{"task": "text", "prompt": f"{INSTR}\n{r['question']}", "gold": gold(r["answer"])} for r in tr]
 text_eval = [{"task": "text", "prompt": f"{INSTR}\n{r['question']}", "gold": gold(r["answer"])} for r in te[:a.n_eval_text]]
+if a.text_task == "geosym":   # GeoSym127K entry split, integer answers, the diagram is NOT given: text-only question describing the construction
+    gs = json.load(open(a.geosym))
+    text_train = [{"task": "text", "prompt": f"{INSTR}\n{r['question']}", "gold": r["gold"]} for r in gs["train"]]
+    text_eval = [{"task": "text", "prompt": f"{INSTR}\n{r['question']}", "gold": r["gold"]} for r in gs["eval"][:a.n_eval_text]]
 COLORS = ["red", "blue", "green", "yellow", "purple", "orange"]; SHAPES = ["circle", "square", "triangle", "star"]; NUM = ["One", "Two", "Three", "Four"]
 Q = {"color": "What colour is the shape? Answer with one word: red, blue, green, yellow, purple, orange.",
      "shape": "What shape is shown? Answer with one word: circle, square, triangle, star.",

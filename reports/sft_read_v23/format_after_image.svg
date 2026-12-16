@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="sans-serif" font-size="13"><rect width="860" height="250" fill="#ffffff"/>
+<text x="250" y="28" font-weight="600" fill="#1f2328">그림 뒤에 글을 붙인 비율 (%)</text>
+<line x1="250" y1="44" x2="250" y2="220" stroke="#c9ced6"/>
+<text x="238" y="75" text-anchor="end" fill="#1f2328">base</text>
+<rect x="250" y="58" width="1.5" height="24" rx="3" fill="#2f6fb5"/>
+<text x="257.5" y="75" fill="#1f2328">0.0  (0/48)</text>
+<text x="238" y="117" text-anchor="end" fill="#1f2328">v1 (읽기만)</text>
+<rect x="250" y="100" width="244.2" height="24" rx="3" fill="#2f6fb5"/>
+<text x="486.2" y="117" text-anchor="end" fill="#ffffff">97.7  (172/176)</text>
+<text x="238" y="159" text-anchor="end" fill="#1f2328">v2 (+그리기, <im_end> loss)</text>
+<rect x="250" y="142" width="15.8" height="24" rx="3" fill="#2f6fb5"/>
+<text x="271.8" y="159" fill="#1f2328">6.3  (3/48)</text>
+<text x="238" y="201" text-anchor="end" fill="#1f2328">v3 (+그리기, <im_end> loss 없음)</text>
+<rect x="250" y="184" width="1.5" height="24" rx="3" fill="#2f6fb5"/>
+<text x="257.5" y="201" fill="#1f2328">0.0  (0/48)</text>
+<text x="560" y="28" font-weight="600" fill="#1f2328">그림 토큰 수가 틀린 비율 (%)</text>
+<line x1="560" y1="44" x2="560" y2="220" stroke="#c9ced6"/>
+<rect x="560" y="58" width="1.5" height="24" rx="3" fill="#2f6fb5"/>
+<text x="567.5" y="75" fill="#1f2328">0.0  (0/48)</text>
+<rect x="560" y="100" width="14.2" height="24" rx="3" fill="#2f6fb5"/>
+<text x="580.2" y="117" fill="#1f2328">5.7  (10/176)</text>
+<rect x="560" y="142" width="145.8" height="24" rx="3" fill="#2f6fb5"/>
+<text x="711.8" y="159" fill="#1f2328">58.3  (28/48)</text>
+<rect x="560" y="184" width="20.8" height="24" rx="3" fill="#2f6fb5"/>
+<text x="586.8" y="201" fill="#1f2328">8.3  (4/48)</text>
+<text x="250" y="242" fill="#57606a" font-size="11.5">v1은 이전 t2i 실험(스케일 강제, 176개), 나머지는 이번 평가(스케일 자유, 48개)라 표본이 다르다.</text></svg>

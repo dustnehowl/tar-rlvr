@@ -1,0 +1,54 @@
+[sft] encoded 1000 Flickr8k images
+[sft] train 2144  val 200  probes 200  gsm 100  draw images 1000
+[sft] == base: probes accuracy (n=40 per cell)
+cond                   count   color   shape  letter  labels   outputs
+user_bare_S0           0.800   0.950   1.000   1.000   0.625   {'text': 200}
+asst_free_S0           0.000   0.000   0.000   0.000   0.000   {'empty': 200}
+asst_bridge_S0         0.000   0.000   0.000   0.000   0.000   {'empty': 152, 'text': 11, 'image tokens': 37}
+user_bare_S2           0.675   0.825   1.000   0.925   0.000   {'text': 200}
+asst_free_S2           0.000   0.000   0.000   0.000   0.000   {'empty': 200}
+asst_bridge_S2         0.000   0.000   0.000   0.050   0.000   {'empty': 186, 'text': 12, 'image tokens': 2}
+no_image               0.000   0.100   0.200   0.000   0.000   {'image tokens': 120, 'text': 80}
+[sft] == base: held-out VQA exact match (n=200)
+no_image             0.250   {'text': 200}   e.g. i don't know->'75 years' | yes->'Yes' | contrail->'Smoke' | luggage->'Phone'
+user_bare_S2         0.490   {'text': 200}   e.g. i don't know->'70 years' | yes->'Yes' | contrail->'Smoke' | luggage->'Handle'
+user_bare_S0         0.600   {'text': 200}   e.g. i don't know->'75 years' | yes->'Yes' | contrail->'Smoke' | luggage->'Handle'
+asst_free_S2         0.000   {'empty': 200}   e.g. i don't know->'' | yes->'' | contrail->'' | luggage->''
+asst_free_S0         0.000   {'empty': 200}   e.g. i don't know->'' | yes->'' | contrail->'' | luggage->''
+[sft] == base: draw propensity on 100 GSM8K questions: mean P(<im_start>) at first token 0.0347, greedy 48 tokens containing <im_start> 0.03;  e.g. 'She eats 3 x 7 = 21 eggs every week.\nThus, she bakes 16 - 21 = -5 eggs every day'
+[sft] == base: t2i (48 gens): started image 1.00; scale {'<S2>': 27, '<S0>': 7, '<S1>': 14}; n_img {81: 27, 169: 14, 729: 7}; after image {'ends': 48}; e.g. []
+[sft] base eval 97s; peak GiB 17.7
+trainable params: 80,740,352 || all params: 8,163,301,888 || trainable%: 0.9891
+[sft] step 1/320 loss 10.2537  1s  peak GiB 50.2
+[sft] step 25/320 loss 4.7096  32s  peak GiB 51.3
+[sft] step 50/320 loss 0.5594  64s  peak GiB 51.3
+[sft] step 75/320 loss 0.4651  96s  peak GiB 51.3
+[sft] step 100/320 loss 0.3798  129s  peak GiB 51.3
+[sft] step 125/320 loss 0.3350  161s  peak GiB 51.3
+[sft] step 150/320 loss 0.3621  195s  peak GiB 51.3
+[sft] step 175/320 loss 0.2119  225s  peak GiB 51.3
+[sft] step 200/320 loss 0.2624  256s  peak GiB 51.3
+[sft] step 225/320 loss 0.3366  288s  peak GiB 51.3
+[sft] step 250/320 loss 0.3861  320s  peak GiB 51.3
+[sft] step 275/320 loss 0.2746  353s  peak GiB 51.3
+[sft] step 300/320 loss 0.3806  385s  peak GiB 51.3
+[sft] training done in 412s; samples seen 2560
+[sft] == sft: probes accuracy (n=40 per cell)
+cond                   count   color   shape  letter  labels   outputs
+user_bare_S0           0.900   0.950   1.000   1.000   0.700   {'text': 200}
+asst_free_S0           0.600   0.950   1.000   0.000   0.725   {'text': 200}
+asst_bridge_S0         0.650   0.925   1.000   0.000   0.750   {'text': 200}
+user_bare_S2           0.700   0.850   1.000   0.950   0.000   {'text': 200}
+asst_free_S2           0.475   0.875   1.000   0.000   0.000   {'text': 200}
+asst_bridge_S2         0.450   0.850   1.000   0.000   0.000   {'text': 200}
+no_image               0.175   0.300   0.200   0.150   0.000   {'text': 200}
+[sft] == sft: held-out VQA exact match (n=200)
+no_image             0.275   {'text': 200}   e.g. i don't know->'70 years' | yes->'No' | contrail->'Sky' | luggage->'Nothing'
+user_bare_S2         0.470   {'text': 200}   e.g. i don't know->'70 years' | yes->'No' | contrail->'Smoke' | luggage->'Suitcase'
+user_bare_S0         0.615   {'text': 200}   e.g. i don't know->'75 years' | yes->'Yes' | contrail->'Smoke' | luggage->'Suitcase'
+asst_free_S2         0.415   {'text': 200}   e.g. i don't know->'\n70 years' | yes->'\nno' | contrail->'\nsmoke' | luggage->'\nnothing'
+asst_free_S0         0.550   {'text': 200}   e.g. i don't know->'\n70 years' | yes->'\nno' | contrail->'\nsmoke' | luggage->'\nnothing'
+[sft] == sft: draw propensity on 100 GSM8K questions: mean P(<im_start>) at first token 0.0035, greedy 48 tokens containing <im_start> 0.01;  e.g. 'She eats 3 eggs for breakfast and bakes 4 eggs for muffins, so she uses 3+4 = 7 '
+[sft] == sft: t2i (48 gens): started image 1.00; scale {'<S2>': 27, '<S0>': 7, '<S1>': 14}; n_img {81: 14, 80: 7, 169: 6, 156: 6, 63: 5, 704: 4}; after image {'ends': 45, 'text after image': 3}; e.g. ['\nno', '\nblue triangle', '\nyes']
+[sft] sft eval 154s; peak GiB 51.3
+[sft] DONE
