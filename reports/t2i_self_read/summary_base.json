@@ -1,0 +1,267 @@
+{
+ "tag": "base",
+ "free": {
+  "A red circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A red square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A red triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A red star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A blue circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A blue square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A blue triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A blue star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A green circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A green square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A green triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A green star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A yellow circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A yellow square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A yellow triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A yellow star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A purple circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A purple square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A purple triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A purple star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A orange circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A orange square on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A orange triangle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A orange star on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter A in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter B in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter C in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter D in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter E in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter F in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter G in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "The capital letter H in black on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "One black circle on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "Two black circles on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "Three black circles on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "Four black circles on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "Five black circles on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "Six black circles on a white background.": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A photo of a macaw": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A red apple on a wooden table": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A snowy mountain at sunrise": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A cup of coffee next to a laptop": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A right triangle with the right angle marked": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  },
+  "A bar chart with three bars": {
+   "p_im_start": 1.0,
+   "top1": "<im_start>"
+  }
+ },
+ "read/S0/color": {
+  "n": 48,
+  "self": 0.0,
+  "judge": 0.9166666666666666,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 48
+  }
+ },
+ "read/S0/shape": {
+  "n": 48,
+  "self": 0.0,
+  "judge": 1.0,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 48
+  }
+ },
+ "read/S0/letter": {
+  "n": 16,
+  "self": 0.0,
+  "judge": 0.9375,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 16
+  }
+ },
+ "read/S0/count": {
+  "n": 12,
+  "self": 0.0,
+  "judge": 0.5833333333333334,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 12
+  }
+ },
+ "read/S2/color": {
+  "n": 48,
+  "self": 0.0,
+  "judge": 0.9166666666666666,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 48
+  }
+ },
+ "read/S2/shape": {
+  "n": 48,
+  "self": 0.0,
+  "judge": 1.0,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 48
+  }
+ },
+ "read/S2/letter": {
+  "n": 16,
+  "self": 0.0,
+  "judge": 0.8125,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 16
+  }
+ },
+ "read/S2/count": {
+  "n": 12,
+  "self": 0.0,
+  "judge": 0.5,
+  "self_given_judge_ok": 0.0,
+  "kinds": {
+   "empty": 12
+  }
+ },
+ "t2i/S0": {
+  "n": 88,
+  "closed_at_N": 1.0,
+  "after": {
+   "eos": 88
+  }
+ },
+ "t2i/S2": {
+  "n": 88,
+  "closed_at_N": 1.0,
+  "after": {
+   "eos": 88
+  }
+ }
+}
