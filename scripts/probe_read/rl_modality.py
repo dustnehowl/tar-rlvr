@@ -61,6 +61,7 @@ for i, w in enumerate(NUM):
         p = t.format(f"{w.lower()} black circle{'s' if i else ''}")
         img_train.append({"task": "image", "prompt": p[0].upper() + p[1:], "truth": {"count": str(i + 1)}})
 img_eval = [x for x in img_eval]
+NAN = float("nan")   # --n-image 0: no drawing prompts in training (the drawing task is then evaluation-only)
 log(f"text train {len(text_train)} eval {len(text_eval)} | image train {len(img_train)} eval {len(img_eval)}")
 
 # ------------------------------------------------------------------ model
@@ -264,8 +265,8 @@ for u in range(1, a.updates + 1):
     d = agg(sc, "train"); d.update({"train/reward": R.mean().item(), "train/loss": loss_val, "train/grad_norm": gn, "train/seqs_with_signal": len(seqs),
                                     "time/rollout_s": t_roll, "time/update_s": time.time() - t0})
     if u % 5 == 0 or u == 1:
-        log(f"u{u} {time.time() - t_start:.0f}s R={d['train/reward']:.3f} text[task {d['train/text/r_task']:.2f} mod {d['train/text/r_mod']:.2f} drew {d['train/text/drew']:.2f}] "
-            f"image[task {d['train/image/r_task']:.2f} mod {d['train/image/r_mod']:.2f} text_after {d['train/image/text_after_image']:.2f} malformed {d['train/image/malformed']:.2f}] "
+        log(f"u{u} {time.time() - t_start:.0f}s R={d['train/reward']:.3f} text[task {d['train/text/r_task']:.2f} mod {d['train/text/r_mod']:.2f} drew {d['train/text/drew']:.2f} text_after_img {d.get('train/text/text_after_image', NAN):.2f}] "
+            f"image[task {d.get('train/image/r_task', NAN):.2f} mod {d.get('train/image/r_mod', NAN):.2f} text_after {d.get('train/image/text_after_image', NAN):.2f} malformed {d.get('train/image/malformed', NAN):.2f}] "
             f"upd {d['time/update_s']:.0f}s peakGiB {torch.cuda.max_memory_allocated() / 2**30:.0f}")
     if u % 10 == 0 or u == 1:
         with open(f"{OUT}/train_samples.jsonl", "a") as f:
