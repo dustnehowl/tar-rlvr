@@ -1,0 +1,119 @@
+[rl:rl-sft-lam0.2] text train 7473 eval 64 | image train 84 eval 24
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 255.45it/s]
+wandb: Currently logged in as: dustnrkfnfn (klue-re) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 3pjvekcn
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/ysk1207/probe_read/wandb/run-20261216_143203-3pjvekcn
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rl-sft-lam0.2
+wandb: ⭐️ View project at https://wandb.ai/klue-re/TAR-RLVR
+wandb: 🚀 View run at https://wandb.ai/klue-re/TAR-RLVR/runs/3pjvekcn
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[rl:rl-sft-lam0.2] eval@0: text/r_task=0.484  text/r_mod=0.922  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.917  image/r_mod=0.000  image/drew=1.000  image/malformed=0.042  image/text_after_image=0.958
+[rl:rl-sft-lam0.2] u1 16s R=0.756 text[task 0.31 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 54
+[rl:rl-sft-lam0.2] u5 95s R=0.803 text[task 0.41 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 18s peakGiB 69
+[rl:rl-sft-lam0.2] u10 187s R=0.897 text[task 0.66 mod 1.00 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 12s peakGiB 69
+[rl:rl-sft-lam0.2] u15 280s R=0.772 text[task 0.38 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 69
+[rl:rl-sft-lam0.2] u20 377s R=0.787 text[task 0.41 mod 1.00 drew 0.03] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 19s peakGiB 69
+[rl:rl-sft-lam0.2] u25 485s R=0.747 text[task 0.41 mod 0.91 drew 0.00] image[task 0.91 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 69
+[rl:rl-sft-lam0.2] u30 582s R=0.983 text[task 0.78 mod 1.00 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 17s peakGiB 69
+[rl:rl-sft-lam0.2] u35 663s R=0.920 text[task 0.69 mod 1.00 drew 0.00] image[task 0.95 mod 0.00 text_after 1.00 malformed 0.00] upd 18s peakGiB 69
+[rl:rl-sft-lam0.2] u40 756s R=0.941 text[task 0.69 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 0.97 malformed 0.00] upd 21s peakGiB 69
+[rl:rl-sft-lam0.2] u45 855s R=0.917 text[task 0.69 mod 0.97 drew 0.00] image[task 0.95 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 69
+[rl:rl-sft-lam0.2] u50 948s R=0.873 text[task 0.66 mod 1.00 drew 0.00] image[task 0.89 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 69
+[rl:rl-sft-lam0.2] eval@50: text/r_task=0.609  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.917  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=0.958
+[rl:rl-sft-lam0.2] u55 1068s R=0.866 text[task 0.53 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 19s peakGiB 69
+[rl:rl-sft-lam0.2] u60 1174s R=0.680 text[task 0.19 mod 0.94 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 23s peakGiB 70
+[rl:rl-sft-lam0.2] u65 1265s R=1.022 text[task 0.84 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 70
+[rl:rl-sft-lam0.2] u70 1375s R=0.778 text[task 0.38 mod 0.91 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 70
+[rl:rl-sft-lam0.2] u75 1458s R=0.944 text[task 0.81 mod 1.00 drew 0.00] image[task 0.88 mod 0.00 text_after 1.00 malformed 0.00] upd 14s peakGiB 70
+[rl:rl-sft-lam0.2] u80 1545s R=0.941 text[task 0.69 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 70
+[rl:rl-sft-lam0.2] u85 1642s R=0.722 text[task 0.34 mod 0.81 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 70
+[rl:rl-sft-lam0.2] u90 1737s R=0.787 text[task 0.38 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 19s peakGiB 70
+[rl:rl-sft-lam0.2] u95 1835s R=1.006 text[task 0.81 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 70
+[rl:rl-sft-lam0.2] u100 1920s R=1.006 text[task 0.84 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 13s peakGiB 70
+[rl:rl-sft-lam0.2] eval@100: text/r_task=0.656  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.958  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=0.958
+[rl:rl-sft-lam0.2] u105 2042s R=0.816 text[task 0.44 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 70
+[rl:rl-sft-lam0.2] u110 2131s R=0.956 text[task 0.84 mod 0.97 drew 0.00] image[task 0.88 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 70
+[rl:rl-sft-lam0.2] u115 2227s R=1.053 text[task 0.91 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 70
+[rl:rl-sft-lam0.2] u120 2332s R=0.703 text[task 0.44 mod 0.94 drew 0.00] image[task 0.78 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 70
+[rl:rl-sft-lam0.2] u125 2430s R=0.991 text[task 0.81 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 19s peakGiB 70
+[rl:rl-sft-lam0.2] u130 2525s R=0.925 text[task 0.69 mod 0.97 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 70
+[rl:rl-sft-lam0.2] u135 2621s R=0.991 text[task 0.81 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 70
+[rl:rl-sft-lam0.2] u140 2725s R=0.817 text[task 0.50 mod 0.75 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 24s peakGiB 71
+[rl:rl-sft-lam0.2] u145 2828s R=1.053 text[task 0.91 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 17s peakGiB 71
+[rl:rl-sft-lam0.2] u150 2913s R=0.944 text[task 0.69 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 15s peakGiB 71
+[rl:rl-sft-lam0.2] eval@150: text/r_task=0.781  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=1.000  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=1.000
+[rl:rl-sft-lam0.2] u155 3039s R=0.988 text[task 0.78 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u160 3141s R=0.802 text[task 0.44 mod 0.91 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 71
+[rl:rl-sft-lam0.2] u165 3232s R=0.937 text[task 0.69 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 71
+[rl:rl-sft-lam0.2] u170 3314s R=0.975 text[task 0.75 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 12s peakGiB 71
+[rl:rl-sft-lam0.2] u175 3397s R=0.991 text[task 0.78 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 9s peakGiB 71
+[rl:rl-sft-lam0.2] u180 3485s R=0.952 text[task 0.72 mod 1.00 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 71
+[rl:rl-sft-lam0.2] u185 3579s R=0.859 text[task 0.53 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u190 3667s R=1.084 text[task 0.97 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 71
+[rl:rl-sft-lam0.2] u195 3746s R=1.084 text[task 0.97 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 9s peakGiB 71
+[rl:rl-sft-lam0.2] u200 3843s R=0.872 text[task 0.56 mod 0.91 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 71
+[rl:rl-sft-lam0.2] eval@200: text/r_task=0.734  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.979  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=1.000
+[rl:rl-sft-lam0.2] u205 3953s R=0.969 text[task 0.75 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 71
+[rl:rl-sft-lam0.2] u210 4045s R=0.959 text[task 0.78 mod 1.00 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 15s peakGiB 71
+[rl:rl-sft-lam0.2] u215 4141s R=0.781 text[task 0.38 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u220 4238s R=0.922 text[task 0.66 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u225 4335s R=1.038 text[task 0.88 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 22s peakGiB 71
+[rl:rl-sft-lam0.2] u230 4423s R=1.100 text[task 1.00 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 10s peakGiB 71
+[rl:rl-sft-lam0.2] u235 4526s R=0.800 text[task 0.41 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u240 4615s R=0.914 text[task 0.66 mod 0.94 drew 0.00] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u245 4698s R=0.975 text[task 0.75 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 11s peakGiB 71
+[rl:rl-sft-lam0.2] u250 4768s R=1.069 text[task 0.97 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 15s peakGiB 71
+[rl:rl-sft-lam0.2] eval@250: text/r_task=0.688  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=1.000  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=1.000
+[rl:rl-sft-lam0.2] u255 4865s R=0.928 text[task 0.66 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 18s peakGiB 71
+[rl:rl-sft-lam0.2] u260 4955s R=0.881 text[task 0.56 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 18s peakGiB 71
+[rl:rl-sft-lam0.2] u265 5055s R=0.909 text[task 0.62 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u270 5133s R=1.053 text[task 0.94 mod 1.00 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 11s peakGiB 71
+[rl:rl-sft-lam0.2] u275 5205s R=0.928 text[task 0.66 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 19s peakGiB 71
+[rl:rl-sft-lam0.2] u280 5301s R=1.019 text[task 0.84 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 71
+[rl:rl-sft-lam0.2] u285 5386s R=0.959 text[task 0.72 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] u290 5472s R=1.053 text[task 0.91 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 12s peakGiB 71
+[rl:rl-sft-lam0.2] u295 5549s R=1.022 text[task 0.84 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 0.97 malformed 0.00] upd 13s peakGiB 71
+[rl:rl-sft-lam0.2] u300 5635s R=0.847 text[task 0.50 mod 0.97 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 21s peakGiB 71
+[rl:rl-sft-lam0.2] eval@300: text/r_task=0.797  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=1.000  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=0.958
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:             eval/image/drew ▁▁▁▁▁▁▁
+wandb:            eval/image/ended ▁▁▁▁▁▁▁
+wandb:        eval/image/malformed █▁▁▁▁▁▁
+wandb:         eval/image/n_tokens ▁▇▆▇▇█▇
+wandb:            eval/image/r_mod ▁▁▁▁▁▁▁
+wandb:           eval/image/r_task ▁▁▄█▆██
+wandb: eval/image/text_after_image ▁▁▁███▁
+wandb:                eval/seconds █▄▇▇▆▄▁
+wandb:              eval/text/drew ▁▁▁▁▁▁▁
+wandb:             eval/text/ended ▁██████
+wandb:                         +26 ...
+wandb: 
+wandb: Run summary:
+wandb:             eval/image/drew 1
+wandb:            eval/image/ended 1
+wandb:        eval/image/malformed 0
+wandb:         eval/image/n_tokens 86.125
+wandb:            eval/image/r_mod 0
+wandb:           eval/image/r_task 1
+wandb: eval/image/text_after_image 0.95833
+wandb:                eval/seconds 18.32876
+wandb:              eval/text/drew 0
+wandb:             eval/text/ended 1
+wandb:                         +26 ...
+wandb: 
+wandb: 🚀 View run rl-sft-lam0.2 at: https://wandb.ai/klue-re/TAR-RLVR/runs/3pjvekcn
+wandb: ⭐️ View project at: https://wandb.ai/klue-re/TAR-RLVR
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261216_143203-3pjvekcn/logs
+[rl:rl-sft-lam0.2] DONE

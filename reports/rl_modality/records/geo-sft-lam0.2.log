@@ -1,0 +1,39 @@
+[rl:geo-sft-lam0.2] text train 7373 eval 64 | image train 84 eval 24
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 266.24it/s]
+wandb: Currently logged in as: dustnrkfnfn (klue-re) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run rb2bustv
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/ysk1207/probe_read/wandb/run-20261216_143747-rb2bustv
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run geo-sft-lam0.2
+wandb: ⭐️ View project at https://wandb.ai/klue-re/TAR-RLVR
+wandb: 🚀 View run at https://wandb.ai/klue-re/TAR-RLVR/runs/rb2bustv
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[rl:geo-sft-lam0.2] eval@0: text/r_task=0.391  text/r_mod=0.953  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.917  image/r_mod=0.000  image/drew=1.000  image/malformed=0.042  image/text_after_image=0.958
+[rl:geo-sft-lam0.2] u1 33s R=0.731 text[task 0.28 mod 0.91 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 50
+[rl:geo-sft-lam0.2] u5 139s R=0.709 text[task 0.22 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 28s peakGiB 50
+[rl:geo-sft-lam0.2] u10 285s R=0.764 text[task 0.44 mod 1.00 drew 0.03] image[task 0.89 mod 0.00 text_after 0.97 malformed 0.00] upd 31s peakGiB 51
+[rl:geo-sft-lam0.2] u15 442s R=0.742 text[task 0.34 mod 0.94 drew 0.03] image[task 0.95 mod 0.00 text_after 0.97 malformed 0.00] upd 33s peakGiB 51
+[rl:geo-sft-lam0.2] u20 593s R=0.752 text[task 0.34 mod 0.88 drew 0.03] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 52
+[rl:geo-sft-lam0.2] u25 755s R=0.875 text[task 0.56 mod 0.94 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 32s peakGiB 52
+[rl:geo-sft-lam0.2] u30 905s R=0.809 text[task 0.47 mod 0.91 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 32s peakGiB 52
+[rl:geo-sft-lam0.2] u35 1064s R=0.792 text[task 0.44 mod 0.97 drew 0.00] image[task 0.95 mod 0.00 text_after 1.00 malformed 0.00] upd 32s peakGiB 52
+[rl:geo-sft-lam0.2] u40 1225s R=0.737 text[task 0.31 mod 0.97 drew 0.00] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 31s peakGiB 52
+[rl:geo-sft-lam0.2] u45 1387s R=0.634 text[task 0.09 mod 0.88 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 52
+[rl:geo-sft-lam0.2] u50 1543s R=0.675 text[task 0.28 mod 0.97 drew 0.00] image[task 0.88 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 52
+[rl:geo-sft-lam0.2] eval@50: text/r_task=0.594  text/r_mod=0.922  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.917  image/r_mod=0.000  image/drew=1.000  image/malformed=0.000  image/text_after_image=1.000
+[rl:geo-sft-lam0.2] u55 1736s R=0.738 text[task 0.34 mod 0.97 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 34s peakGiB 52
+[rl:geo-sft-lam0.2] u60 1896s R=0.694 text[task 0.19 mod 1.00 drew 0.03] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 29s peakGiB 52
+[rl:geo-sft-lam0.2] u65 2050s R=0.787 text[task 0.38 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 24s peakGiB 52
+[rl:geo-sft-lam0.2] u70 2214s R=0.800 text[task 0.47 mod 0.97 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 52
+[rl:geo-sft-lam0.2] u75 2370s R=0.844 text[task 0.53 mod 0.94 drew 0.03] image[task 0.97 mod 0.00 text_after 1.00 malformed 0.00] upd 33s peakGiB 52
+[rl:geo-sft-lam0.2] u80 2525s R=0.730 text[task 0.28 mod 0.97 drew 0.03] image[task 0.98 mod 0.00 text_after 1.00 malformed 0.00] upd 32s peakGiB 52
+[rl:geo-sft-lam0.2] u85 2681s R=0.706 text[task 0.34 mod 0.97 drew 0.00] image[task 0.88 mod 0.00 text_after 1.00 malformed 0.00] upd 34s peakGiB 52
+[rl:geo-sft-lam0.2] u90 2835s R=0.672 text[task 0.25 mod 0.94 drew 0.00] image[task 0.91 mod 0.00 text_after 1.00 malformed 0.00] upd 32s peakGiB 52
+[rl:geo-sft-lam0.2] u95 2986s R=0.897 text[task 0.59 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 27s peakGiB 53

@@ -1,0 +1,20 @@
+[rl:rl-sft-lam0] text train 7473 eval 64 | image train 84 eval 24
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 277.56it/s]
+wandb: Currently logged in as: dustnrkfnfn (klue-re) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/ysk1207/probe_read/wandb/run-20261216_143202-s5xw07cm
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rl-sft-lam0
+wandb: ⭐️ View project at https://wandb.ai/klue-re/TAR-RLVR
+wandb: 🚀 View run at https://wandb.ai/klue-re/TAR-RLVR/runs/s5xw07cm
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[rl:rl-sft-lam0] eval@0: text/r_task=0.484  text/r_mod=0.922  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.917  image/r_mod=0.000  image/drew=1.000  image/malformed=0.042  image/text_after_image=0.958
+[rl:rl-sft-lam0] u1 16s R=0.656 text[task 0.31 mod 1.00 drew 0.00] image[task 1.00 mod 0.00 text_after 1.00 malformed 0.00] upd 16s peakGiB 54
+[rl:rl-sft-lam0] u5 90s R=0.672 text[task 0.41 mod 0.97 drew 0.00] image[task 0.94 mod 0.00 text_after 1.00 malformed 0.00] upd 20s peakGiB 59
+[rl:rl-sft-lam0] u10 190s R=0.773 text[task 0.59 mod 1.00 drew 0.00] image[task 0.95 mod 0.00 text_after 1.00 malformed 0.00] upd 14s peakGiB 66

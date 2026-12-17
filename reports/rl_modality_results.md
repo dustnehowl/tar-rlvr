@@ -76,3 +76,7 @@ base는 지시문에 그리라는 말이 없어도 기하 문제 64개 중 59개
 - 형식 보상이 없는 대조 실행(λ = 0)은 끝까지 돌리지 못했다. 형식 보상의 효과를 분리한 결과는 없다.
 - 평가 문항이 64개(문제 풀이), 24개(그리기)다. 0.05 안팎의 차이는 구분되지 않는다.
 - 실행마다 seed 하나다.
+
+## 원자료
+
+실행별 기록은 `reports/rl_modality/records/<실행 이름>/`에 있다. `history.jsonl`은 업데이트마다의 지표, `eval_samples.jsonl`과 `train_samples.jsonl`은 평가·학습 때 뽑아 둔 rollout 예시, `<실행 이름>.log`는 실행 로그다. 도중에 멈춘 실행(`rl-base-lam0`, `rl-sft-lam0`, `geo-sft-lam0.2`, `rl-base-lam0.2`)은 멈춘 시점까지만 들어 있다.

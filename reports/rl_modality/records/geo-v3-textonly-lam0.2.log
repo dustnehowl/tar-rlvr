@@ -1,0 +1,119 @@
+[rl:geo-v3-textonly-lam0.2] text train 7373 eval 64 | image train 84 eval 24
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 258.13it/s]
+wandb: Currently logged in as: dustnrkfnfn (klue-re) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run fo10nmby
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/ysk1207/probe_read/wandb/run-20261216_161507-fo10nmby
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run geo-v3-textonly-lam0.2
+wandb: ⭐️ View project at https://wandb.ai/klue-re/TAR-RLVR
+wandb: 🚀 View run at https://wandb.ai/klue-re/TAR-RLVR/runs/fo10nmby
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/ysk1207/tar-grpo-exp1/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[rl:geo-v3-textonly-lam0.2] eval@0: text/r_task=0.328  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.729  image/r_mod=0.750  image/drew=0.792  image/malformed=0.042  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u1 68s R=0.397 text[task 0.20 mod 0.97 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 68s peakGiB 49
+[rl:geo-v3-textonly-lam0.2] u5 312s R=0.447 text[task 0.25 mod 0.98 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 67s peakGiB 50
+[rl:geo-v3-textonly-lam0.2] u10 485s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 7s peakGiB 50
+[rl:geo-v3-textonly-lam0.2] u15 587s R=0.575 text[task 0.38 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 5s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u20 621s R=0.778 text[task 0.58 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 7s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u25 647s R=0.731 text[task 0.53 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 5s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u30 676s R=0.887 text[task 0.69 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 5s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u35 704s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u40 728s R=0.919 text[task 0.72 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u45 754s R=0.903 text[task 0.70 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 5s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u50 777s R=0.887 text[task 0.69 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@50: text/r_task=0.703  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.708  image/r_mod=0.750  image/drew=0.792  image/malformed=0.042  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u55 812s R=0.794 text[task 0.59 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u60 834s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u65 855s R=0.887 text[task 0.69 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u70 877s R=0.809 text[task 0.61 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u75 895s R=0.950 text[task 0.75 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u80 912s R=0.950 text[task 0.75 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u85 930s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u90 946s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u95 965s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u100 979s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@100: text/r_task=0.719  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.688  image/r_mod=0.750  image/drew=0.792  image/malformed=0.042  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u105 1008s R=1.028 text[task 0.83 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u110 1023s R=0.950 text[task 0.75 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u115 1042s R=0.716 text[task 0.52 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u120 1058s R=0.934 text[task 0.73 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u125 1077s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u130 1095s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u135 1112s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u140 1128s R=0.887 text[task 0.69 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u145 1146s R=0.809 text[task 0.61 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u150 1163s R=0.872 text[task 0.67 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@150: text/r_task=0.734  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.646  image/r_mod=0.708  image/drew=0.792  image/malformed=0.083  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u155 1189s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u160 1205s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u165 1222s R=0.856 text[task 0.66 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u170 1240s R=0.653 text[task 0.45 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u175 1256s R=0.778 text[task 0.58 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u180 1272s R=0.950 text[task 0.75 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u185 1288s R=1.200 text[task 1.00 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u190 1306s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u195 1324s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u200 1340s R=0.950 text[task 0.75 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@200: text/r_task=0.734  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.667  image/r_mod=0.708  image/drew=0.875  image/malformed=0.167  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u205 1368s R=1.075 text[task 0.88 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u210 1385s R=0.575 text[task 0.38 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u215 1402s R=0.997 text[task 0.80 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 4s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u220 1418s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u225 1428s R=0.872 text[task 0.67 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u230 1438s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u235 1453s R=0.450 text[task 0.25 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u240 1468s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u245 1485s R=1.044 text[task 0.84 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u250 1516s R=0.700 text[task 0.50 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 3s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@250: text/r_task=0.766  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.708  image/r_mod=0.750  image/drew=0.875  image/malformed=0.125  image/text_after_image=0.000
+[rl:geo-v3-textonly-lam0.2] u255 1544s R=0.919 text[task 0.72 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u260 1553s R=0.559 text[task 0.36 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u265 1561s R=1.122 text[task 0.92 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u270 1571s R=0.997 text[task 0.80 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u275 1581s R=0.325 text[task 0.12 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u280 1592s R=1.028 text[task 0.83 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u285 1601s R=0.778 text[task 0.58 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u290 1609s R=0.966 text[task 0.77 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u295 1618s R=0.903 text[task 0.70 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] u300 1630s R=0.825 text[task 0.62 mod 1.00 drew 0.00 text_after_img 0.00] image[task nan mod nan text_after nan malformed nan] upd 2s peakGiB 52
+[rl:geo-v3-textonly-lam0.2] eval@300: text/r_task=0.766  text/r_mod=1.000  text/drew=0.000  text/malformed=0.000  text/text_after_image=0.000  image/r_task=0.688  image/r_mod=0.750  image/drew=0.875  image/malformed=0.125  image/text_after_image=0.000
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:             eval/image/drew ▁▁▁▁███
+wandb:            eval/image/ended █▁████▁
+wandb:        eval/image/malformed ▁▁▁▃█▆▆
+wandb:         eval/image/n_tokens ▂▅▁▁▅▅█
+wandb:            eval/image/r_mod ███▁▁██
+wandb:           eval/image/r_task █▆▅▁▃▆▅
+wandb: eval/image/text_after_image ▁▁▁▁▁▁▁
+wandb:                eval/seconds ▄█▄▄▄▇▁
+wandb:              eval/text/drew ▁▁▁▁▁▁▁
+wandb:             eval/text/ended ▁▁▁▁▁▁▁
+wandb:                         +19 ...
+wandb: 
+wandb: Run summary:
+wandb:             eval/image/drew 0.875
+wandb:            eval/image/ended 0.95833
+wandb:        eval/image/malformed 0.125
+wandb:         eval/image/n_tokens 83.91667
+wandb:            eval/image/r_mod 0.75
+wandb:           eval/image/r_task 0.6875
+wandb: eval/image/text_after_image 0
+wandb:                eval/seconds 6.89566
+wandb:              eval/text/drew 0
+wandb:             eval/text/ended 1
+wandb:                         +19 ...
+wandb: 
+wandb: 🚀 View run geo-v3-textonly-lam0.2 at: https://wandb.ai/klue-re/TAR-RLVR/runs/fo10nmby
+wandb: ⭐️ View project at: https://wandb.ai/klue-re/TAR-RLVR
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261216_161507-fo10nmby/logs
+[rl:geo-v3-textonly-lam0.2] DONE
